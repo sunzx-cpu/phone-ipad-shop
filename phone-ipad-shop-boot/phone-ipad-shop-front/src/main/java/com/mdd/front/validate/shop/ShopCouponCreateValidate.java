@@ -1,0 +1,39 @@
+package com.mdd.front.validate.shop;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+import java.io.Serializable;
+import javax.validation.constraints.*;
+
+@Data
+@ApiModel("优惠券创建参数")
+public class ShopCouponCreateValidate implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @NotNull(message = "name参数缺失")
+    @ApiModelProperty(value = "名称")
+    private String name;
+
+    @NotNull(message = "tag参数缺失")
+    @ApiModelProperty(value = "标签")
+    private String tag;
+
+    @NotNull(message = "price参数缺失")
+    @ApiModelProperty(value = "面值")
+    private Long price;
+
+    @NotNull(message = "instr参数缺失")
+    @ApiModelProperty(value = "使用说明")
+    private String instr;
+
+    @NotNull(message = "startTime参数缺失")
+    @ApiModelProperty(value = "开始时间")
+    private String startTime;
+
+    @NotNull(message = "endTime参数缺失")
+    @ApiModelProperty(value = "结束时间")
+    private String endTime;
+
+}
