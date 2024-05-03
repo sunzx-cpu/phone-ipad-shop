@@ -69,11 +69,12 @@
 			icon: '/static/images/payment/wx_pay.png',
 			name: '微信支付',
 			value: 1
-		}, {
-			icon: '/static/images/payment/ye_pay.png',
-			name: '余额支付',
-			value: 2
 		},
+		// {
+		// 	icon: '/static/images/payment/ye_pay.png',
+		// 	name: '余额支付',
+		// 	value: 2
+		// },
 	])
 	const PayWay = ref<any>(0)
 	const PayPirce = ref<any>()

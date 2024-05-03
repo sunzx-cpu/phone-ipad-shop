@@ -11,7 +11,7 @@
  Target Server Version : 80100 (8.1.0)
  File Encoding         : 65001
 
- Date: 20/04/2024 00:17:39
+ Date: 03/05/2024 19:19:27
 */
 
 SET NAMES utf8mb4;
@@ -167,7 +167,7 @@ CREATE TABLE `la_article`  (
   `delete_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `cid_idx`(`cid` ASC) USING BTREE COMMENT '分类索引'
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '文章资讯表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '文章资讯表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_article
@@ -175,6 +175,9 @@ CREATE TABLE `la_article`  (
 INSERT INTO `la_article` VALUES (1, 1, 'TCL全新系列手机和平板亮相CES 2024, “未来纸”（NXTPAPER）技术进入3.0时代 ', '##好物推荐🔥', '2024年1月8日，全球领先的智慧科技品牌商TCL在国际消费类电子产品展览会（CES）上宣布推出升级的“未来纸”（NXTPAPER）3.0 护眼显示技术，为用户提供更健康的视觉体验。此外，搭载\"未来纸\"技术的TCL全新的平板电脑产品组合、TCL 50系列智能手机也在展会上亮相，进一步丰富了TCL 智能设备生态阵容，彰显出TCL\"让科技更加人性化\"的长期愿景。', 'image/20240415/b5318340-a044-422d-a691-48b2f68a2984.jpg', '<p><br></p><p style=\"text-align: left;\">TCL通讯CEO 张欣先生表示，\"在数字时代，技术已经融入用户日常生活的方式。在TCL，我们始终保持创新驱动力，通过对于用户的深刻洞察，提出\"未来纸\"（NXTPAPER）解决方案，提供真正能赋能大众的智慧健康生活方式。放眼未来，我们将继续洞察消费者需求，持续推进在5G普及化、科技人性化的思想领导力和长期愿景，用科技‘智\'敬健康生活。\"</p><p style=\"text-align: left;\">“未来纸”（NXTPAPER）3.0技术 – 让技术更人性化，提升用户数字视觉体验</p><p style=\"text-align: left;\">TCL认为，科技的创新不是性能的盲目叠加，而是使用技术为用户带来更加人性化的体验。基于这一理念，TCL深入研究了用户长时间使用设备时眼部疲劳的问题，并不断钻研开发护眼技术，为用户视力健康保驾护航。</p><p style=\"text-align: left;\">自2021年推出\"未来纸\"（NXTPAPER）技术以来，TCL已经在手机、平板、笔电等设备上实现了硬件级低蓝光和舒适无反射的体验，视觉体验成功结合电子阅读器的舒适和手机屏幕的流畅度，\"未来纸\"产品广受媒体和用户认可。2023年8月海外发布的TCL 40 NXTPAPER系列，首次将这一独有的护眼科技运用到手机屏幕上。正是凭借对消费者习惯的洞察和技术创新赋能智慧生活，TCL 40 NXTPAPER在手机这一品类上实现了全时刻舒适护眼，产品荣获由CES主办方颁发的CES 2024移动设备品类创新奖（The CES 2024 Innovation Award for Mobile Devices）。</p><p style=\"text-align: left;\"><img src=\"https://q7.itc.cn/q_70/images03/20240110/b5aaaf91e0b342b499d6ed8f0f3cad1b.jpeg\" alt=\"\" data-href=\"\" style=\"height: auto;\"></p><p style=\"text-align: left;\">TCL 40 NXTPAPER荣获CES 2024创新奖</p><p style=\"text-align: left;\">此次\"未来纸\" 3.0技术的发布，将这一开创性技术推向了一个全新的高度，标志着TCL护眼显示技术再一次升级。通过一系列软硬件的功能的优化，实现了数字视觉舒适体验的进一步飞跃。这一革新性技术以人为中心，不仅仅是一次性能的提升，更是科技人性化的典范。</p><p style=\"text-align: left;\">在硬件方面，\"未来纸\" 3.0技术新增了圆偏振光屏幕（CPL），模拟自然光的传播路径\"发射-反射-折射\"，打造一种在接近自然光下阅读书籍的体验，并进一步增强了屏幕的纸质观感，为用户的眼睛带来轻松舒适体验。</p><p style=\"text-align: left;\">此外，\"未来纸\" 3.0还整合了DC调光技术，能够实现在任何场景下屏幕均无闪烁，减轻眼睛疲劳。同时，更新的RGB传感器可以自适应色温，使NXTPAPER显示屏能够根据时间和环境光线的变化而自动调整最适合眼部舒适度的色温，让用户随时随地都能够享受沉浸式阅读。</p><p style=\"text-align: left;\">在软件方面，TCL 增加了一系列健康护眼功能。\"未来纸\" 3.0 根据专家对用眼健康的相关研究建议，设计了屏幕使用时间提醒功能，鼓励消费者养成更健康的用眼习惯。</p><p style=\"text-align: left;\">NXTPAPER平板电脑 – 重新定义视觉舒适度</p><p style=\"text-align: left;\">多年来，TCL不断推出具有创新设计和领先技术的平板电脑，满足用户对更高质量移动办公和日常娱乐的多种需求。此次发布的TCL NXTPAPER 14 Pro和TCL TAB 10 NXTPAPER 5G平板电脑，完美融合了数字视觉舒适性和设计感。每一款设备都代表着TCL专注于整合创新技术、以用户的体验和健康为中心的设计理念。</p><p style=\"text-align: left;\"><img src=\"https://q5.itc.cn/q_70/images03/20240110/1dc048555fb845d7b13f3ec52a11e9c5.jpeg\" alt=\"\" data-href=\"\" style=\"height: auto;\"></p><p style=\"text-align: left;\">TCL NXTPAPER 14 Pro</p><p style=\"text-align: left;\">作为此次发布的拳头产品，TCL NXTPAPER 14 Pro平板电脑搭载了14寸大尺寸高清2.8K“未来纸”3.0显示屏，在配备包括圆偏振光技术和DC调光技术的同时，实现120Hz高刷，营造全时流畅高清纸质阅读的视觉舒适感，为用户带来护眼且沉浸式的观看体验。性能方面，天玑8020主控平台和12GB RAM+512GB ROM带来高效处理速度，可轻松应对多任务处理、高清视频播放等场景。平板配备12000毫安时超大电池和33W快充，但仍保持超轻设计，用户可以畅享全天无忧使用。同时，作为首款搭载NXTPAPER模式的平板，它配备独特切换按钮，用户可一键轻松切换不同的显示模式，包括原彩、更低饱和度的彩墨模式或适合阅读的单色黑墨模式，首次将电子阅读器的舒适和平板电脑的流畅度结合，提供多样且便捷体验。</p><p style=\"text-align: left;\"><img src=\"https://q8.itc.cn/q_70/images03/20240110/8f16a5866447405b9efc1491d2b0d1e7.jpeg\" alt=\"\" data-href=\"\" style=\"height: auto;\"></p><p style=\"text-align: left;\">TCL TAB 10 NXTPAPER 5G</p><p style=\"text-align: left;\">TCL TAB 10 NXTPAPER 5G将高速互联网与\"未来纸\" 3.0技术相结合，提供安全、高速、可靠的上网体验，一个设备便能满足多种适用场景。用户外出时不必额外携带电子阅读器等多种设备，便可随时在高清舒适的\"未来纸\"屏幕上使用阅读、影音、娱乐和社交等多种功能，不论是聊天、看电影、还是浏览新闻，TAB 10 NXTPAPER 5G都能提供流畅且舒适的视觉效果和绝佳体验。最新的\"未来纸\"3.0技术还能进一步减轻眼部疲劳，让用户感受到技术对健康生活的赋能。</p><p style=\"text-align: left;\">TCL 50系列智能手机 – 全新升级体验，带来更多选择</p><p style=\"text-align: left;\">作为TCL第五代智能手机，全新的TCL 50系列阵容强大，共包括七款独特的产品。该系列产品为用户提供了从经济实惠的5G机型到NXTPAPER智能手机的多种选择，每款均配备了双扬声器，让用户不受网络环境、时间地点的限制，随时享受舒适且沉浸的视听盛宴。</p><p style=\"text-align: left;\">TCL 50 Series</p><p style=\"text-align: left;\">其中，有五款机型主要面向北美市场，计划于上半年在北美上市：TCL 50 XL NXTPAPER 5G, TCL 50 XE NXTPAPER 5G, TCL 50 XE 5G、TCL 50 XL 5G和TCL 50 LE。</p><p style=\"text-align: left;\">TCL 50 XL NXTPAPER 5G和TCL 50 XE NXTPAPER 5G是首批进入美国市场的两款NXTPAPER智能手机，均搭载TCL NXTPAPER显示屏与双扬声器的组合，观看效果清晰细腻，视听体验自然舒适。</p><p style=\"text-align: left;\">TCL 50 XE 5G以6.6英寸HD+ 90Hz显示屏和双扬声器脱颖而出，带来丰富的音频体验。包括一颗5000万像素主摄镜头的三摄系统能捕捉清晰、高质量的照片。同时，该款手机配备4GB RAM，且可拓展至8GB，为用户提供流畅用机体验。其搭载NXTURBO技术，进一步优化系统运行速度，并配有5010mAh电池，可供用户长时间流畅使用。</p><p style=\"text-align: left;\">TCL 50 XL 5G配备6.8英寸FHD+ 120Hz更大屏幕，将观看体验提升到全新的高度。同时，该机型搭载拥有DTS音效的双扬声器、三摄后置摄像头以及可扩展至8GB的RAM，集流畅、沉浸、便捷体验于一身。</p><p style=\"text-align: left;\">TCL 50 LE则是TCL 50系列中一款小巧而强大的新成员，拥有6.6英寸的HD+ 90Hz显示屏和双扬声器。它配备1300万像素的混合摄像头和NXTURBO技术，性能流畅，另含4000mAh电池，4GB的RAM和64GB的ROM，适合经常外出的用户人群。</p><p style=\"text-align: left;\">关于价格和具体上市时间，TCL预计会于今年二月在巴塞罗那公布更多详细信息。</p><p style=\"text-align: left;\">关于TCL通讯</p><p style=\"text-align: left;\">TCL通讯专注于智能手机、平板电脑和连接设备的研究、开发和制造。TCL通讯以为所有人提供5G为使命，通过行业领先的技术和解决方案帮助其客户在生活中\"激发伟大\"。TCL通讯是TCL电子的全资子公司。</p>', 'TCL@CES', 10, 0, 1, 0, 1711883090, 1713182748, 0);
 INSERT INTO `la_article` VALUES (2, 1, '苹果安卓平板大乱斗！2024年“AI平板”要火了？', '', '大模型打开AI新世界，Vision Pro引领空间计算，智能电车超越油车，拼多多“新王”已立，智能手机狂卷创新，新硬件层出不穷，鸿蒙系统加速壮大，AI芯片驱动万物……2023年，科技产业发生了太多重大事件。', 'image/20240415/74e65f53-49ee-4a37-ab3b-a5dc18cf8dd9.jpg', '<p style=\"text-align: justify;\"><br></p><p style=\"text-align: justify;\"><br></p><p>作为专注“硬”科技的新媒体，雷科技以及旗下账号持续观察科技行业、追踪产业趋势、解析前沿技术、体验创新产品，给读者提供有价值的内容。开年，我们推出“雷科技·年度”专题，其中“2024瞭望台”系列将结合我们的洞察，对2024年的科技产业的行业、技术、公司与产品进行前瞻展望，一起窥探潮水的方向。欢迎订阅关注。</p><p><br></p><p>2023年，是安卓平板全面复兴的一年，各大品牌都推出了新品，完成了从入门到中高端产品的全面覆盖。不过，2023年平板市场，作为平板电脑缔造者的苹果却让人意外地缺位了一整年，没有发布任何一款新品。</p><p><br></p><p>2024年，一月份基本没有平板产品发布，但不少新品已有爆料消息释放。各大厂商都在摩拳擦掌，准备在2024年的平板市场上大展拳脚。</p><p><br></p><h2>iPad Pro领衔，一堆重磅平板在路上</h2><p><br></p><p><strong>1、苹果：iPad进一步高端化，定价创纪录</strong></p><p><br></p><p>2023年年底，彭博记者、知名苹果爆料人Mark Gurman表示，苹果将于2024年对iPad产品线做出重要调整。未来一年，苹果带来多款平板新品。</p><p><br></p><p>其中，OLED版iPad Pro可能是最让人期待的苹果平板，它将搭载显示效果更好、功耗更低、成本更高的OLED面板，起售价也将逼近万元，再次刷新iPad的定价。<strong>据韩媒The Elec报道，OLED版iPad Pro上的OLED面板已进入生产阶段，对应的iPad将于4月发布。新款iPad Pro很可能会是苹果2024年的开胃大菜。</strong></p><p><br></p><p>同时，下一代iPad Air的相关信息也被放出。91Mobiles报道称，新款iPad Air将会有12.9英寸版本，这是该系列首次采用12.9英寸大屏。外观设计方面，从渲染图来看，新iPad Air的变化不是特别大，采用四边等宽全面屏设计，背部摄像头增加了闪光灯。<strong>按照小雷的猜测，iPad Pro配备OLED屏幕进一步上探更高端定位后，iPad Air则要承接它留下来的位置，因此它有可能配备高刷LCD屏幕。</strong></p><p><img src=\"https://pics2.baidu.com/feed/d833c895d143ad4b58a45ec7382a26a2a50f06e0.jpeg@f_auto?token=e8fc1e1939654a694d4cacef70770d71\" alt=\"\" data-href=\"\" style=\"width: 699.734px;\"/></p><p><br></p><p>（图源：91Mobiles）</p><p><br></p><p>至于许久未更新的iPad mini系列，X平台科技博主Tech_Reve曾透露，iPad mini 7将升级芯片，但屏幕不会有太大变化，不会上高刷。iPad mini 7还没有曝光出确切的上市时间，比较可能的两个时间节点一个是三四月的春季发布会或六月份的WWDC。</p><p><br></p><p><strong>目前来看，iPad 2024年的主要动向是多款新品发布，同时上探更加高端的市场。</strong></p><p><br></p><p><strong>2、小米：高端新品将至，能和小米SU7汽车联动？</strong></p><p><br></p><p>近日，@数码闲聊站曝光了一款安卓平板的参数：12.45英寸144Hz LCD屏幕、骁龙8 Gen 2芯片、120W快充。更早些时候，一款型号为“24018RPACC”的小米平板电脑出现在了国家质量认证网站上，暴露出它的最高充电功率为120W。现在看来，它们是同一款产品。</p><p><img src=\"https://pics3.baidu.com/feed/d50735fae6cd7b8965a1b3b9be0c3eaad8330ef5.jpeg@f_auto?token=805df71d37dffdc1589cee4226a74507\" alt=\"\" data-href=\"\" style=\"width: 699.734px;\"/></p><p><br></p><p>（图源：微博）</p><p><br></p><p><strong>从芯片和快充参数来看，这款小米平板基本可以确定是高端产品，大概率是下一代新品小米平板7 Pro。</strong>2023年，小米平板6系列共推出了小米平板6、小米平板6 Pro、小米平板6 Max三款机型。如无意外的话，小米平板7系列应该也有至少三款机型。</p><p><img src=\"https://pics5.baidu.com/feed/203fb80e7bec54e73b526b2e0a10e75d4fc26a7d.jpeg@f_auto?token=83cead0df1cef9b922f20bbc83fbe72d\" alt=\"\" data-href=\"\" style=\"width: 699.734px;\"/></p><p><br></p><p>（图源：雷科技摄制）</p><p><br></p><p><strong>另外，@数码闲聊站还曾透露，小米平板还会有骁龙8 Gen 3机型，这应该是小米首次在平板上用最旗舰的芯片。</strong>这样来看，这款新品估计会突破现有产品的定位，上探更高端市场。而且，小米平板未来大概率可以和小米汽车联动，通过“妙享桌面”之类的功能，实现应用跨屏流转。</p><p><br></p><p><strong>3、vivo：吃上天玑9300，暗中酿大招</strong></p><p><br></p><p>目前，vivo Pad 3也有部分消息放出，@数码闲聊站表示它会采用天玑9300芯片、13英寸3K屏幕、80W快充。考虑到联发科和vivo的紧密合作关系，这条爆料还是比较靠谱的。当然，vivo越过天玑9200，直接上天玑9300这款联发科的最新旗舰芯片，也是有冲高端的意图。</p><p><img src=\"https://pics1.baidu.com/feed/6a600c338744ebf8b0a422396bd1ab276159a791.jpeg@f_auto?token=dfd6a3c816f126ca5162472e6a23ed8f\" alt=\"\" data-href=\"\" style=\"width: 699.734px;\"/></p><p><br></p><p>（图源：IT之家）</p><p><br></p><p>现在，其他品牌的平板新品爆料还不多，但从去年的情况来看，大部分品牌都会持续更新平板产品线。华为、三星、OPPO等品牌都会有相应的新品发布。</p><p><br></p><h2>2024年的平板：性能追平手机，AI平板要来了？</h2><p><br></p><p>在总结2023年的平板市场时，小雷发现大屏化是去年整个行业的大趋势，很多厂商都推出了超大屏产品，平板屏幕尺寸直追笔记本。2024年平板的产品发展趋势，也已经初露端倪。</p><p><br></p><p><strong>1.性能追平旗舰机，用上最新款芯片。</strong></p><p><br></p><p>最近几年，国内头部品牌给高端平板配备的芯片通常是上一代旗舰芯片，和主流旗舰手机上用的芯片往往差一代。比如，去年发布的小米平板6 Pro、OPPO Pad 2，搭载的芯片分别为骁龙8+、天玑9000，它们都是2022年的旗舰芯片，和2023年主流的旗舰手机芯片骁龙8 Gen 2、天玑9200有代差。</p><p><br></p><p><strong>安卓品牌们做这样的决策并不难理解，一方面是平板的定价低于旗舰手机，用旧款芯片可以降低成本；另一方面是平板的使用场景相对手机更加简单和聚焦，对极限性能没有那么高的需求。</strong></p><p><br></p><p>但从小米、vivo新款平板的爆料来看，2024年会出现很多用最新款旗舰芯片的平板产品。对于这种做法，小雷认为比较合理的解释是，安卓品牌们想要上探更高端平板市场，同时试图在平板上打造出更多场景。</p><p><img src=\"https://pics4.baidu.com/feed/7e3e6709c93d70cffc6b57144cf4ad0dbba12bc8.jpeg@f_auto?token=9f5f4238522ac9a418f591c393701b00\" alt=\"\" data-href=\"\" style=\"width: 699.734px;\"/></p><p><br></p><p>（图源：联发科）</p><p><br></p><p>目前，大部分安卓平板主攻2000-3000元价位段，属于甜点级产品，距离苹果、华为占据的高端市场仍然很遥远。而随着它们逐渐在中端市场站稳了脚跟，自然就有意愿尝试占领利润更客观的高端市场。<strong>这样一来，在硬件配置上继续堆料，把芯片卷到和旗舰手机一致，就是必然会发生在平板产品上的事情。</strong></p><p><br></p><p><strong>2.不甘只做追剧神器，不断拓宽使用场景。</strong></p><p><br></p><p>平板电脑最初主要被用于玩儿“切水果”等游戏，这让其具备很强的娱乐设备基因，今天很多人的平板电脑的重要用途之一，依然是追剧观影。不过，后来平板不断丰富功能、提升性能和升级交互，逐渐延展出许多新的核心价值，比如成为专业人士的生产力工具；比如成为商店的商品展示工具；再比如成为孩子们的学习工具。</p><p><br></p><p><strong>2024年，安卓平板们还将继续拓宽场景。</strong>去年涌现的超大尺寸平板，厂商们宣传的卖点就是可以覆盖部分传统笔记本的场景，比如在平板上用Office办公、用会议软件远程开会。2024年，平板电脑将更加深入地围绕生产力场景去做升级迭代。</p><p><br></p><p><strong>还有一个值得期待的是IoT。</strong>小米、华为、vivo等安卓品牌近年猛发平板，主要原因并非其能带来多少营收和利润，而是为了补足自家硬件生态的缺口。<strong>现在几乎每一家手机厂商，旗下都有一整套的智能硬件产品线，涵盖了手机、PC、平板、穿戴、IoT等等，华为与小米甚至还拥有汽车生态，因此，平板和其他设备的协同互动，会是未来安卓平板的一大看点。</strong></p><p><br></p><p>前面我们已经说到，小米平板7 Pro将会具备和小米汽车协同的能力，而OPPO、vivo、荣耀等品牌的平板产品，也在大力发展平板的跨屏能力，进一步加速相关的硬件生态建设。</p><p><br></p><p><strong>3.AI新技术试验田，AI平板要来了？</strong></p><p><br></p><p>2023年，AI PC概念甚嚣尘上。为什么PC行业会如此重视大模型技术？因为今天PC的核心价值只具备“专业生产力工具”这一点，大模型可生成内容，在智能生成会议纪要，智能生成与处理Word、表格、PPT、脑图等文档上有巨大的应用潜力。简而言之，<strong>大模型的核心应用场景之一就是工作生产。</strong></p><p><br></p><p><strong>平板电脑今天也已具备生产力工具的属性，同时，在娱乐、教育、商业等场景下也有广泛应用，因此AI大模型与平板电脑的融合同样值得期待，“AI平板”势必会成为2024年的一大看点。</strong></p><p><br></p><p>小雷（ID：leitech）预测，2024年，平板和大模型等技术的结合会更加紧密。旗舰芯片对AI的能力做了大幅增强，无论是高通还是联发科，都在旗舰芯片中植入了算力强劲的NPU/APU，同时在底层技术上提供支持，可以直接带来本地生成式AI能力。安卓品牌们，可以借助这一力量，同时融入自己的AI研究成果，加入自家的服务，在旗舰平板上大规模试验大模型之类的技术，缔造AI平板这样的新品类。</p><p><img src=\"https://pics0.baidu.com/feed/5d6034a85edf8db1ddd7137fbb0ba159574e74e1.jpeg@f_auto?token=88a562bdb8eb67b3f94e79aec032848c\" alt=\"\" data-href=\"\" style=\"width: 699.734px;\"/></p><p><br></p><p>（图源：小米）</p><p><br></p><h2>写在最后</h2><p><br></p><p>手机、平板和PC是TOP消费电子类目。和手机、PC等品类一样，平板电脑同样面临着市场容量饱和、出货量下滑的困境。IDC公布的数据显示，2023年Q3，中国平板电脑市场出货705万台，同比下降3.4%。不过，好消息是平板销量跌幅在收窄，华为、小米这两家头部品牌还实现销量增长。</p><p><br></p><p><strong>可以预见的是，2024年的平板电脑市场将会变得更加卷，苹果会继续强化在超高端市场上的地位，带来产品力更强劲的新品；安卓品牌们则会不断上探更高端市场，在硬件上疯狂堆料，在系统上打通跨屏场景、强化生态竞争优势，同时会推进AI平板的普及。</strong></p><p><br></p><p>对于普通用户而言，2024年的平板产品类型将会更丰富、价位覆盖更全面、场景更多样，这也就意味着我们将会有更多的选择，能够买到更有竞争力的产品。过去曾一度沉寂、甚至被视作夕阳产品的平板电脑，有望迎来最好的发展时代。</p>', '一一', 23, 0, 1, 0, 1711868690, 1713182675, 0);
 INSERT INTO `la_article` VALUES (3, 2, '三星一季度手机和平板产量超出目标 22% 高达 6450 万台', '三星一季度手机和平板产量超出目标 22% 高达 6450 万台', '【CNMO 科技消息】CNMO 从韩媒获悉，业内人士 15 日透露，三星一季度智能手机和平板电脑的生产总量为 6450 万部，比今年业务计划中最初设定的目标—— 5300 万台多了 1150 万台。据悉，这个数字不包括中国闻泰科技等公司生产的 ODM（原始设计制造商）机型数量。', 'image/20240415/c04e5b2f-ee1c-4263-898a-4fa1f10981ff.jpg', '<p style=\"text-align: start;\"><span style=\"color: rgb(59, 59, 59); background-color: rgb(255, 255, 255);\">具体来说，1 月份月产量为 2150 万台，2 月份为 2300 万台，3 月份为 2000 万台。1 月和 2 月产量分别比目标高 36% 和 28%，3 月产量超出目标 5%。整体来看，一季度总产量（6450 万台）比目标（5300 万台）高出 22%。</span></p><p style=\"text-align: start;\"><br></p><p style=\"text-align: start;\">韩媒分析称，三星一季度智能手机和平板电脑产量超出目标 22% 的原因似乎是，为了在下半年推出新的折叠手机屏之前确保稳定的库存。此外，加上旗舰手机 S24 系列引领的设备端 AI（人工智能）营销效应，印度等地区低价智能手机销量的扩大也促成了产量的增加。</p><p style=\"text-align: start;\">韩媒预测称，考虑到三星一季度智能手机和平板电脑产量超出原定目标 22%，如果二季度产量没有远低于预期，上半年整体产量有望超出预期。</p><p style=\"text-align: start;\"><img src=\"http://zkres1.myzaker.com/202404/661cedbd8e9f097dd057069d_1024.jpg\" alt=\"\" data-href=\"\" style=\"width: 820px;height: 228.233px;\"><span style=\"color: rgb(59, 59, 59); background-color: rgb(255, 255, 255);\">相关报道</span></p><p style=\"text-align: start;\"><br></p><p style=\"text-align: start;\">去年底，三星计划今年智能手机出货量总计达 2.53 亿台。这个数字不仅包括今年新产品的出货量，还包括去年发布的旧型号在今年的出货量。其中，5100 万台为 S 系列、折叠屏手机等旗舰机型，1.58 亿台为 A 系列等中端机型，4400 万台为 ODM 机型。</p>', '三星', 15, 0, 1, 0, 1711785890, 1713182604, 0);
+INSERT INTO `la_article` VALUES (4, 2, '范德萨范德萨', '纷纷为', '二围观围观', 'image/20240503/878e4c02-e6d4-4146-b3bc-ffc6920f7c5e.jpg', '<p>好人就是大华股份然后</p>', '纷纷为', 2, 50, 1, 0, 1714732261, 1714732261, 0);
+INSERT INTO `la_article` VALUES (5, 1, '个人', '范文芳', '二围观围观', 'image/20240503/2e2b218b-49e3-441a-a21f-c9e3de8c2f00.jpeg', '<p>歌声感动上天入海突然间就</p>', '反对法', 0, 50, 1, 0, 1714732649, 1714732649, 0);
+INSERT INTO `la_article` VALUES (6, 2, '发射点发射点', '俄方微风', '三国时代', 'image/20240503/9ccc66c0-9fd3-4ddf-ba63-fc753333cb3d.jpg', '<p>为发射点发射点发发给施工</p>', '而乏味', 1, 50, 1, 0, 1714735130, 1714735130, 0);
 
 -- ----------------------------
 -- Table structure for la_article_category
@@ -291,7 +294,6 @@ CREATE TABLE `la_decorate_tabbar`  (
 INSERT INTO `la_decorate_tabbar` VALUES (38, '首页', 'image/20240331/0decbc48-f3e5-4aea-923b-ec080f575af7.png', 'image/20240331/6c1b1aa2-9cf5-4eb1-94ce-98a8972d8903.png', '{\"path\":\"/pages/index/index\",\"name\":\"商城首页\",\"type\":\"shop\"}', 1711872970, 1711872970);
 INSERT INTO `la_decorate_tabbar` VALUES (39, '购物车', 'image/20240331/79d8ad7b-bdfa-4dec-be40-47f9caafb417.png', 'image/20240331/3d4d21f9-01a1-4117-9cdd-9692ab0b4eae.png', '{\"path\":\"/pages/cart/cart\",\"name\":\"购物车\",\"type\":\"shop\"}', 1711872970, 1711872970);
 INSERT INTO `la_decorate_tabbar` VALUES (40, '订单', 'image/20240331/819394bc-a90c-4630-a2d9-2e523c6019fd.png', 'image/20240331/21ea197b-3df1-42d3-8c07-939ad62df82f.png', '{\"path\":\"/pages/order/order\",\"name\":\"订单\",\"type\":\"shop\"}', 1711872970, 1711872970);
-INSERT INTO `la_decorate_tabbar` VALUES (41, '留言', 'image/20240331/177aa560-5538-41d8-968e-66edd10365b4.png', 'image/20240331/36da0a87-f2d6-4530-968a-f2a39764f6d5.png', '{\"path\":\"/pages/message/message\",\"name\":\"留言\",\"type\":\"shop\"}', 1711872970, 1711872970);
 INSERT INTO `la_decorate_tabbar` VALUES (42, '我的', 'image/20240331/d22a72ad-3e52-475f-9ca2-02ba63d45b34.png', 'image/20240331/f8c2f34a-ee63-47a4-827a-5c4abd87c7ee.png', '{\"path\":\"/pages/user/user\",\"name\":\"个人中心\",\"type\":\"shop\"}', 1711872970, 1711872970);
 
 -- ----------------------------
@@ -758,8 +760,6 @@ CREATE TABLE `la_shop_address`  (
 -- ----------------------------
 INSERT INTO `la_shop_address` VALUES (1, 1, '张三', '18888888888', '北京市', '北京市', '朝阳区', 'xx路88号', 0, 0, 1704015412, 1704015412);
 INSERT INTO `la_shop_address` VALUES (2, 1, '张三', '18888888888', '北京市', '北京市', '海淀区', 'xx路99号', 0, 0, 1704015449, 1704015449);
-INSERT INTO `la_shop_address` VALUES (4, 1, '张三2', '15555555555', '北京市', '北京市', '东城区', 'YY路33号', 0, 0, 1704083744, 1704083744);
-INSERT INTO `la_shop_address` VALUES (6, 1, '张三', '13333333333', '北京市', '北京市', '东城区', 'XX路00号', 0, 1, 1704083825, 1704083825);
 
 -- ----------------------------
 -- Table structure for la_shop_appraise
@@ -800,12 +800,11 @@ CREATE TABLE `la_shop_cart`  (
   `attr_id` int NULL DEFAULT NULL COMMENT '商品属性id',
   `cprice` decimal(8, 2) NULL DEFAULT NULL COMMENT '优惠价格',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 19 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '购物车表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 29 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '购物车表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_cart
 -- ----------------------------
-INSERT INTO `la_shop_cart` VALUES (18, 1, 10, 1, 1713521850, 1713524371, 1, NULL, 5499.00);
 
 -- ----------------------------
 -- Table structure for la_shop_category
@@ -864,20 +863,21 @@ CREATE TABLE `la_shop_coupon`  (
   `id` int UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
   `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '名称',
   `tag` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '标签',
-  `price` int NULL DEFAULT NULL COMMENT '面值',
+  `price` int NULL DEFAULT 0 COMMENT '面值',
   `instr` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '使用说明',
   `start_time` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '开始时间',
   `end_time` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '结束时间',
   `create_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '创建时间',
   `update_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '更新时间',
+  `min_price` int NULL DEFAULT 0 COMMENT '最小使用金额',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '优惠券表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_coupon
 -- ----------------------------
-INSERT INTO `la_shop_coupon` VALUES (1, '新人优惠券', '全场可用', 2, '满5元可用', '2024-04-16 00:00:00', '2024-04-18 00:00:00', 1713255646, 1713256739);
-INSERT INTO `la_shop_coupon` VALUES (2, '新人优惠券', '全场可用', 5, '满10元可用', '2024-04-16 00:00:00', '2024-04-18 00:00:00', 1713256814, 1713256814);
+INSERT INTO `la_shop_coupon` VALUES (1, '新人优惠券', '全场可用', 2, '无使用限制', '2024-04-16 00:00:00', '2024-04-18 00:00:00', 1713255646, 1714657798, 0);
+INSERT INTO `la_shop_coupon` VALUES (2, '新人优惠券', '全场可用', 10, '满5元可用', '2024-04-16 00:00:00', '2024-04-18 00:00:00', 1713256814, 1714657881, 5);
 
 -- ----------------------------
 -- Table structure for la_shop_coupon_user
@@ -928,7 +928,7 @@ CREATE TABLE `la_shop_goods`  (
 -- ----------------------------
 -- Records of la_shop_goods
 -- ----------------------------
-INSERT INTO `la_shop_goods` VALUES (8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', '由 M2 强势驱动，ProMotion自适应刷新屏幕，支持 Pencil （第二代)  ', '<p><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/3VMHueoikoykgPKKNhHqyg.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Z1jcG42Cy6B_144cJZJNmQ.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/6Tg9Em4bVedZaDX9DO7xJw.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Ucz7qAZojv1hTDxFH2hopA.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/y7Uu2ThA7rHcUesMMaWuRg.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/xqryhLbOhH0TB-L9UuhycQ.jpg\" alt=\"\" data-href=\"\" style=\"\"/></p>', 3, 9349.00, 200, 50, 1, 1, 1701231505, 1713496642, 1, 1, 0, NULL, NULL);
+INSERT INTO `la_shop_goods` VALUES (8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', '由 M2 强势驱动，ProMotion自适应刷新屏幕，支持 Pencil （第二代)  ', '<p><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/3VMHueoikoykgPKKNhHqyg.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Z1jcG42Cy6B_144cJZJNmQ.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/6Tg9Em4bVedZaDX9DO7xJw.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Ucz7qAZojv1hTDxFH2hopA.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/y7Uu2ThA7rHcUesMMaWuRg.jpg\" alt=\"\" data-href=\"\" style=\"\"/><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/xqryhLbOhH0TB-L9UuhycQ.jpg\" alt=\"\" data-href=\"\" style=\"\"/></p>', 3, 7999.00, 200, 50, 1, 1, 1701231505, 1714707258, 1, 1, 0, NULL, NULL);
 INSERT INTO `la_shop_goods` VALUES (10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', '全新4800万像素主摄上位；开心上镜大作上手速度； A16仿生芯片Pro级实力认证；', '<p><img src=\"https://uimgproxy.suning.cn/uimg1/sop/commodity/6zPgSGJSFZBIJNpfcjNZdQ.jpg\" alt=\"\" data-href=\"\" style=\"\"/></p>', 5, 5999.00, 200, 50, 1, 1, 1701231505, 1713496638, 1, 1, 1, '内存', NULL);
 
 -- ----------------------------
@@ -948,13 +948,14 @@ CREATE TABLE `la_shop_goods_activity`  (
   `limit_buy` int NULL DEFAULT NULL COMMENT '限购数量',
   `cprice` decimal(8, 2) NULL DEFAULT NULL COMMENT '促销价格',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品活动表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品活动表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_goods_activity
 -- ----------------------------
-INSERT INTO `la_shop_goods_activity` VALUES (1, 10, '促销限购活动', '2024-04-19 09:00:00', '2024-04-20 14:00:00', 0, 1, 1713517963, 1713520260, 2, 5499.00);
-INSERT INTO `la_shop_goods_activity` VALUES (2, 8, '大甩卖', '2024-04-19 00:00:00', '2024-04-21 00:00:00', 0, 0, 1713518678, 1713520270, 1, 7499.00);
+INSERT INTO `la_shop_goods_activity` VALUES (1, 10, '促销限购活动', '2024-05-03 12:00:00', '2024-05-03 14:00:00', 1, 1, 1713517963, 1714710777, 2, 5499.00);
+INSERT INTO `la_shop_goods_activity` VALUES (2, 8, '大甩卖', '2024-05-03 12:00:00', '2024-05-03 14:00:00', 1, 0, 1713518678, 1714710827, 1, 7499.00);
+INSERT INTO `la_shop_goods_activity` VALUES (3, 8, '促销限购活动', '2024-05-03 12:00:00', '2024-05-03 16:00:00', 1, 1, 1714710109, 1714710790, 1, 5999.00);
 
 -- ----------------------------
 -- Table structure for la_shop_goods_attr
@@ -1049,13 +1050,15 @@ CREATE TABLE `la_shop_order`  (
   `after_sale_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '退款说明',
   `image_url_list` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '上传凭证',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_order
 -- ----------------------------
 INSERT INTO `la_shop_order` VALUES (6, 1, '2024041915471982601', 6, 0, 1, 5994.00, 1713512899, 0, 0, 1713512892, 1713524325, '张三', '13333333333', '北京市北京市东城区XX路00号', NULL, '1', '5994', 'jsdopsdgjopjs', 'image/20240419/21988a82-639f-4c0b-b873-4cb3251a9285.jpg');
 INSERT INTO `la_shop_order` VALUES (8, 1, '2024041919000865016', 3, 0, 1, 5494.00, 1713524420, 0, 0, 1713524415, 1713524458, '张三', '13333333333', '北京市北京市东城区XX路00号', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (9, 1, '2024050311502634483', 0, NULL, 1, 7999.00, 0, 0, 0, 1714708229, 1714708229, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (10, 1, '2024050311580136497', 1, 1, 1, 7989.00, 1714708698, 0, 0, 1714708691, 1714708691, '张三', '18888888888', '北京市北京市海淀区xx路99号', NULL, NULL, NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for la_shop_order_info
@@ -1075,7 +1078,7 @@ CREATE TABLE `la_shop_order_info`  (
   `update_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '更新时间',
   `attr_id` int NULL DEFAULT NULL COMMENT '商品属性id',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单详情表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单详情表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_order_info
@@ -1083,6 +1086,8 @@ CREATE TABLE `la_shop_order_info`  (
 INSERT INTO `la_shop_order_info` VALUES (6, 6, '2024041915471982601', 10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'http://127.0.0.1:8084/api/uploads/image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', 5999.00, 1, 0, 1713512892, 1713512892, 3);
 INSERT INTO `la_shop_order_info` VALUES (7, 7, '2024041915575986451', 10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'http://127.0.0.1:8084/api/uploads/image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', 7999.00, 1, 0, 1713513488, 1713513488, 1);
 INSERT INTO `la_shop_order_info` VALUES (8, 8, '2024041919000865016', 10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'http://127.0.0.1:8084/api/uploads/image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', 5499.00, 1, 0, 1713524415, 1713524415, NULL);
+INSERT INTO `la_shop_order_info` VALUES (9, 9, '2024050311502634483', 8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'http://127.0.0.1:8084/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', 7999.00, 1, 0, 1714708229, 1714708229, NULL);
+INSERT INTO `la_shop_order_info` VALUES (10, 10, '2024050311580136497', 8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'http://127.0.0.1:8084/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', 7999.00, 1, 0, 1714708691, 1714708691, NULL);
 
 -- ----------------------------
 -- Table structure for la_system_auth_admin
@@ -1113,7 +1118,7 @@ CREATE TABLE `la_system_auth_admin`  (
 -- ----------------------------
 -- Records of la_system_auth_admin
 -- ----------------------------
-INSERT INTO `la_system_auth_admin` VALUES (1, '0', '1', '', 'admin', 'admin', '4919832b10f1d2133c0f24a7dbe8330e', '/api/static/backend_avatar.png', 'Huku0', 0, 1, 0, 0, '127.0.0.1', 1713524072, 1642321599, 1670376604, 0);
+INSERT INTO `la_system_auth_admin` VALUES (1, '0', '1', '', 'admin', 'admin', '4919832b10f1d2133c0f24a7dbe8330e', '/api/static/backend_avatar.png', 'Huku0', 0, 1, 0, 0, '127.0.0.1', 1714656486, 1642321599, 1670376604, 0);
 INSERT INTO `la_system_auth_admin` VALUES (2, '1', '', '', 'shop1', '商家1', '04dd8a2401bd20d684ff5bf53ae3d366', '/api/static/backend_avatar.png', 'aCEDq', 0, 1, 0, 1, '', 0, 1713360835, 1713360835, 1713361279);
 INSERT INTO `la_system_auth_admin` VALUES (3, '3', '', '', '商家1', 'shop1', '7de03992de241cd0c2e6ca796b3757ff', '/api/static/backend_avatar.png', 'LrEYm', 0, 1, 0, 0, '', 0, 1713361550, 1713361550, 0);
 
@@ -1295,7 +1300,7 @@ INSERT INTO `la_system_auth_menu` VALUES (816, 815, 'A', '商品分类管理详�
 INSERT INTO `la_system_auth_menu` VALUES (817, 815, 'A', '商品分类管理新增', '', 0, 'category:add', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (818, 815, 'A', '商品分类管理编辑', '', 0, 'category:edit', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (819, 815, 'A', '商品分类管理删除', '', 0, 'category:del', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
-INSERT INTO `la_system_auth_menu` VALUES (825, 804, 'C', '商品收藏管理', '', 96, 'collect:list', 'collect', 'collect/index', '', '', 0, 1, 0, 1701062397, 1701064392);
+INSERT INTO `la_system_auth_menu` VALUES (825, 804, 'C', '商品收藏管理', '', 96, 'collect:list', 'collect', 'collect/index', '', '', 0, 0, 0, 1701062397, 1701064392);
 INSERT INTO `la_system_auth_menu` VALUES (826, 825, 'A', '商品收藏管理详情', '', 0, 'collect:detail', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (827, 825, 'A', '商品收藏管理新增', '', 0, 'collect:add', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (828, 825, 'A', '商品收藏管理编辑', '', 0, 'collect:edit', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
@@ -1305,7 +1310,7 @@ INSERT INTO `la_system_auth_menu` VALUES (831, 830, 'A', '商品管理详情', '
 INSERT INTO `la_system_auth_menu` VALUES (832, 830, 'A', '商品管理新增', '', 0, 'goods:add', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (833, 830, 'A', '商品管理编辑', '', 0, 'goods:edit', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (834, 830, 'A', '商品管理删除', '', 0, 'goods:del', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
-INSERT INTO `la_system_auth_menu` VALUES (835, 804, 'C', '留言管理', '', 0, 'message:list', 'message', 'message/index', '', '', 0, 1, 0, 1701062397, 1701062397);
+INSERT INTO `la_system_auth_menu` VALUES (835, 804, 'C', '留言管理', '', 0, 'message:list', 'message', 'message/index', '', '', 0, 0, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (836, 835, 'A', '留言管理详情', '', 0, 'message:detail', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (837, 835, 'A', '留言管理新增', '', 0, 'message:add', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (838, 835, 'A', '留言管理编辑', '', 0, 'message:edit', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
@@ -1555,7 +1560,7 @@ CREATE TABLE `la_system_log_login`  (
   `status` tinyint UNSIGNED NOT NULL DEFAULT 1 COMMENT '操作状态: 1=成功, 2=失败',
   `create_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '创建时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 32 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统登录日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 34 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统登录日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_system_log_login
@@ -1591,6 +1596,8 @@ INSERT INTO `la_system_log_login` VALUES (28, 1, 'admin', '127.0.0.1', 'Windows'
 INSERT INTO `la_system_log_login` VALUES (29, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1713434129);
 INSERT INTO `la_system_log_login` VALUES (30, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1713523820);
 INSERT INTO `la_system_log_login` VALUES (31, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1713524072);
+INSERT INTO `la_system_log_login` VALUES (32, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1714656459);
+INSERT INTO `la_system_log_login` VALUES (33, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1714656486);
 
 -- ----------------------------
 -- Table structure for la_system_log_operate
@@ -1612,7 +1619,7 @@ CREATE TABLE `la_system_log_operate`  (
   `task_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '执行耗时',
   `create_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '创建时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 378 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统操作日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 391 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统操作日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_system_log_operate
@@ -1994,6 +2001,19 @@ INSERT INTO `la_system_log_operate` VALUES (374, 1, 'POST', '商品活动编辑'
 INSERT INTO `la_system_log_operate` VALUES (375, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":5499,\"endFlag\":\"0\",\"endTime\":\"2024-04-20 14:00:00\",\"goodsId\":10,\"id\":1,\"limitBuy\":2,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-04-19 09:00:00\"}]', '', 1, 1713520260, 1713520260, 13, 1713520260);
 INSERT INTO `la_system_log_operate` VALUES (376, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":7499,\"endFlag\":\"0\",\"endTime\":\"2024-04-21 00:00:00\",\"goodsId\":8,\"id\":2,\"limitBuy\":1,\"name\":\"大甩卖\",\"sort\":0,\"startTime\":\"2024-04-19 00:00:00\"}]', '', 1, 1713520270, 1713520270, 7, 1713520270);
 INSERT INTO `la_system_log_operate` VALUES (377, 1, 'GET', '角色列表', '127.0.0.1', '/api/system/role/list', 'com.mdd.admin.controller.system.SystemAuthRoleController.list()', 'pageNo=1&pageSize=15', '', 1, 1713524224, 1713524224, 16, 1713524224);
+INSERT INTO `la_system_log_operate` VALUES (378, 1, 'POST', '优惠券编辑', '127.0.0.1', '/api/coupon/edit', 'com.mdd.admin.controller.shop.ShopCouponController.edit()', '[{\"endTime\":\"2024-04-18 00:00:00\",\"id\":2,\"instr\":\"满5元可用\",\"minPrice\":5,\"name\":\"新人优惠券\",\"price\":10,\"startTime\":\"2024-04-16 00:00:00\",\"tag\":\"全场可用\"}]', '', 1, 1714657740, 1714657740, 11, 1714657740);
+INSERT INTO `la_system_log_operate` VALUES (379, 1, 'POST', '优惠券编辑', '127.0.0.1', '/api/coupon/edit', 'com.mdd.admin.controller.shop.ShopCouponController.edit()', '[{\"endTime\":\"2024-04-18 00:00:00\",\"id\":1,\"instr\":\"无使用限制\",\"minPrice\":0,\"name\":\"新人优惠券\",\"price\":2,\"startTime\":\"2024-04-16 00:00:00\",\"tag\":\"全场可用\"}]', '', 1, 1714657798, 1714657798, 5, 1714657798);
+INSERT INTO `la_system_log_operate` VALUES (380, 1, 'POST', '优惠券编辑', '127.0.0.1', '/api/coupon/edit', 'com.mdd.admin.controller.shop.ShopCouponController.edit()', '[{\"endTime\":\"2024-04-18 00:00:00\",\"id\":2,\"instr\":\"满5元可用\",\"minPrice\":5,\"name\":\"新人优惠券\",\"price\":10,\"startTime\":\"2024-04-16 00:00:00\",\"tag\":\"全场可用\"}]', '', 1, 1714657825, 1714657825, 5, 1714657825);
+INSERT INTO `la_system_log_operate` VALUES (381, 1, 'POST', '优惠券编辑', '127.0.0.1', '/api/coupon/edit', 'com.mdd.admin.controller.shop.ShopCouponController.edit()', '[{\"endTime\":\"2024-04-18 00:00:00\",\"id\":2,\"instr\":\"满5元可用\",\"minPrice\":5,\"name\":\"新人优惠券\",\"price\":10,\"startTime\":\"2024-04-16 00:00:00\",\"tag\":\"全场可用\"}]', '', 1, 1714657881, 1714657881, 12, 1714657881);
+INSERT INTO `la_system_log_operate` VALUES (382, 1, 'POST', '商品编辑', '127.0.0.1', '/api/goods/edit', 'com.mdd.admin.controller.shop.ShopGoodsController.edit()', '[{\"attrs\":[],\"categoryId\":3,\"descript\":\"由 M2 强势驱动，ProMotion自适应刷新屏幕，支持 Pencil （第二代)  \",\"detail\":\"<p><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/3VMHueoikoykgPKKNhHqyg.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Z1jcG42Cy6B_144cJZJNmQ.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/6Tg9Em4bVedZaDX9DO7xJw.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Ucz7qAZojv1hTDxFH2hopA.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/y7Uu2ThA7rHcUesMMaWuRg.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/xqryhLbOhH0TB-L9UuhycQ.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/></p>\",\"discPrice\":\"\",\"goodsName\":\"Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色\",\"id\":8,\"image\":\"http://127.0.0.1:8082/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg\",\"isHot\":\"1\",\"isOnSale\":\"1\",\"price\":1,\"sales\":200,\"sort\":1,\"specName\":\"\",\"specType\":\"0\",\"stock\":50,\"verifyStatus\":\"1\"}]', '', 1, 1714706834, 1714706834, 19, 1714706835);
+INSERT INTO `la_system_log_operate` VALUES (383, 1, 'POST', '商品编辑', '127.0.0.1', '/api/goods/edit', 'com.mdd.admin.controller.shop.ShopGoodsController.edit()', '[{\"attrs\":[],\"categoryId\":3,\"descript\":\"由 M2 强势驱动，ProMotion自适应刷新屏幕，支持 Pencil （第二代)  \",\"detail\":\"<p><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/3VMHueoikoykgPKKNhHqyg.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Z1jcG42Cy6B_144cJZJNmQ.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/6Tg9Em4bVedZaDX9DO7xJw.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Ucz7qAZojv1hTDxFH2hopA.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/y7Uu2ThA7rHcUesMMaWuRg.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/xqryhLbOhH0TB-L9UuhycQ.jpg\\\" alt=\\\"\\\" data-href=\\\"\\\" style=\\\"\\\"/></p>\",\"discPrice\":\"\",\"goodsName\":\"Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色\",\"id\":8,\"image\":\"http://127.0.0.1:8082/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg\",\"isHot\":\"1\",\"isOnSale\":\"1\",\"price\":7999,\"sales\":200,\"sort\":1,\"specName\":\"\",\"specType\":\"0\",\"stock\":50,\"verifyStatus\":\"1\"}]', '', 1, 1714707258, 1714707258, 7, 1714707258);
+INSERT INTO `la_system_log_operate` VALUES (384, 1, 'POST', '用户地址删除', '127.0.0.1', '/api/address/del', 'com.mdd.admin.controller.shop.ShopAddressController.del()', '[{\"id\":4}]', '', 1, 1714707630, 1714707630, 10, 1714707630);
+INSERT INTO `la_system_log_operate` VALUES (385, 1, 'GET', '角色列表', '127.0.0.1', '/api/system/role/list', 'com.mdd.admin.controller.system.SystemAuthRoleController.list()', 'pageNo=1&pageSize=15', '', 1, 1714707932, 1714707932, 32, 1714707932);
+INSERT INTO `la_system_log_operate` VALUES (386, 1, 'GET', '用户删除', '127.0.0.1', '/api/user/delete', 'com.mdd.admin.controller.UserController.delete()', 'id=2', '', 1, 1714708145, 1714708145, 4, 1714708145);
+INSERT INTO `la_system_log_operate` VALUES (387, 1, 'POST', '商品活动新增', '127.0.0.1', '/api/activity/add', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.add()', '[{\"cprice\":5999,\"endFlag\":\"0\",\"endTime\":\"2024-05-03 16:00:00\",\"goodsId\":8,\"limitBuy\":1,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-05-03 09:00:00\"}]', '', 1, 1714710109, 1714710109, 15, 1714710109);
+INSERT INTO `la_system_log_operate` VALUES (388, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":5499,\"endFlag\":\"0\",\"endTime\":\"2024-05-03 14:00:00\",\"goodsId\":10,\"id\":1,\"limitBuy\":2,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-05-03 12:00:00\"}]', '', 1, 1714710777, 1714710777, 4, 1714710777);
+INSERT INTO `la_system_log_operate` VALUES (389, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":5999,\"endFlag\":\"0\",\"endTime\":\"2024-05-03 16:00:00\",\"goodsId\":8,\"id\":3,\"limitBuy\":1,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-05-03 12:00:00\"}]', '', 1, 1714710790, 1714710790, 5, 1714710790);
+INSERT INTO `la_system_log_operate` VALUES (390, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":7499,\"endFlag\":\"0\",\"endTime\":\"2024-05-03 14:00:00\",\"goodsId\":8,\"id\":2,\"limitBuy\":1,\"name\":\"大甩卖\",\"sort\":0,\"startTime\":\"2024-05-03 12:00:00\"}]', '', 1, 1714710827, 1714710827, 5, 1714710827);
 
 -- ----------------------------
 -- Table structure for la_user
@@ -2026,8 +2046,7 @@ CREATE TABLE `la_user`  (
 -- ----------------------------
 -- Records of la_user
 -- ----------------------------
-INSERT INTO `la_user` VALUES (1, 55801779, 'image/20240331/e028c8be-c9f1-4c68-95a2-703c59fe1c03.jpeg', '', 'Mi Manchi', 'u55801779', '', '', 1000000.00, '', 0, 1, 0, 0, 0, '192.168.0.109', 1713524264, 1711883569, 1711885124, 0);
-INSERT INTO `la_user` VALUES (2, 25514483, '/api/static/default_avatar.png', '', '用户25514483', 'demo123', '56956c26fee1897880023a8fcb0a8696', '', 0.00, '8VnqO', 0, 1, 0, 0, 1, '', 0, 1713360552, 1713360552, 0);
+INSERT INTO `la_user` VALUES (1, 55801779, 'image/20240331/e028c8be-c9f1-4c68-95a2-703c59fe1c03.jpeg', '', 'Mi Manchi', 'u55801779', '', '', 1000000.00, '', 0, 1, 0, 0, 0, '192.168.0.106', 1714658837, 1711883569, 1711885124, 0);
 
 -- ----------------------------
 -- Table structure for la_user_auth

@@ -163,6 +163,14 @@
 			"auth": true
 		},
 		{
+			"path": "pages/address/select-address",
+			"style": {
+				"navigationBarTitleText": "收货地址",
+				"enablePullDownRefresh": false
+			},
+			"auth": true
+		},
+		{
 			"path": "pages/address/addSite",
 			"style": {
 				"navigationBarTitleText": "新建收货地址",
@@ -197,13 +205,13 @@
 				"enablePullDownRefresh": false
 			}
 		},
-		{
-			"path": "pages/message/message",
-			"style": {
-				"navigationBarTitleText": "留言",
-				"enablePullDownRefresh": false
-			}
-		},
+		// {
+		// 	"path": "pages/message/message",
+		// 	"style": {
+		// 		"navigationBarTitleText": "留言",
+		// 		"enablePullDownRefresh": false
+		// 	}
+		// },
 		{
 			"path": "pages/coupon/coupon",
 			"style": {

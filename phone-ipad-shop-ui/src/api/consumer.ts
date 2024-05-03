@@ -17,7 +17,7 @@ export function userEdit(params: any) {
 
 // 用户删除
 export function userDelete(params: any) {
-    return request.post({ url: '/user/delete', params })
+    return request.get({ url: '/user/delete', params })
 }
 
 // 余额调整

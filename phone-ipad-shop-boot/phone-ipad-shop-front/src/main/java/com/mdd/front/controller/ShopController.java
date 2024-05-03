@@ -54,7 +54,7 @@ public class ShopController {
     @GetMapping("/goodsList")
     @ApiOperation(value = "商品列表")
     public AjaxResult<PageResult<ShopGoodsListedVo>> goodsList(@Validated PageValidate pageValidate,
-                                                                 @Validated ShopGoodsSearchValidate searchValidate) {
+                                                               @Validated ShopGoodsSearchValidate searchValidate) {
         PageResult<ShopGoodsListedVo> list = shopService.goodsList(pageValidate, searchValidate);
         return AjaxResult.success(list);
     }
@@ -112,6 +112,19 @@ public class ShopController {
         Integer userId = LikeFrontThreadLocal.getUserId();
         shopCart.setUserId(userId);
         shopService.updateCartChecked(shopCart);
+        return AjaxResult.success(true);
+    }
+
+    /**
+     * 删除购物车
+     *
+     * @param ids
+     * @return
+     */
+    @GetMapping("/deleteCart")
+    @ApiOperation(value = "删除购物车")
+    public AjaxResult<Boolean> deleteCart(@Validated @IDMust() @RequestParam("ids") String ids) {
+        shopService.deleteCart(ids.split(","));
         return AjaxResult.success(true);
     }
 
@@ -403,8 +416,8 @@ public class ShopController {
     @NotLogin
     @GetMapping("/secKillGoodsList")
     @ApiOperation(value = "商品列表")
-    public AjaxResult<List<ShopGoodsActivityListedVo>> secKillGoodsList() {
-        List<ShopGoodsActivityListedVo> list = shopService.secKillGoodsList();
+    public AjaxResult<List<ShopGoodsActivityListedVo>> secKillGoodsList(@RequestParam(name = "name", required = false) String name) {
+        List<ShopGoodsActivityListedVo> list = shopService.secKillGoodsList(name);
         return AjaxResult.success(list);
     }
 

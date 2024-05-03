@@ -43,7 +43,7 @@ public class ShopAddressListedVo implements Serializable {
     private Long postCode;
 
     @ApiModelProperty(value = "是否默认")
-    private String isDefault;
+    private Integer isDefault;
 
     @ApiModelProperty(value = "创建时间")
     private String createTime;

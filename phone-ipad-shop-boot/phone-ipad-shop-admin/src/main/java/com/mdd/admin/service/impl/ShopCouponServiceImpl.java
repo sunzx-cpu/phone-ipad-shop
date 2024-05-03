@@ -100,6 +100,7 @@ public class ShopCouponServiceImpl implements IShopCouponService {
         model.setName(createValidate.getName());
         model.setTag(createValidate.getTag());
         model.setPrice(createValidate.getPrice());
+        model.setMinPrice(createValidate.getMinPrice());
         model.setInstr(createValidate.getInstr());
         model.setStartTime(createValidate.getStartTime());
         model.setEndTime(createValidate.getEndTime());
@@ -127,6 +128,7 @@ public class ShopCouponServiceImpl implements IShopCouponService {
         model.setName(updateValidate.getName());
         model.setTag(updateValidate.getTag());
         model.setPrice(updateValidate.getPrice());
+        model.setMinPrice(updateValidate.getMinPrice());
         model.setInstr(updateValidate.getInstr());
         model.setStartTime(updateValidate.getStartTime());
         model.setEndTime(updateValidate.getEndTime());

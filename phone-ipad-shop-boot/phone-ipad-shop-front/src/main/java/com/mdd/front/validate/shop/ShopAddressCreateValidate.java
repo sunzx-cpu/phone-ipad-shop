@@ -50,6 +50,6 @@ public class ShopAddressCreateValidate implements Serializable {
 
     @NotNull(message = "isDefault参数缺失")
     @ApiModelProperty(value = "是否默认")
-    private String isDefault;
+    private Integer isDefault;
 
 }

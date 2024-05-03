@@ -212,7 +212,9 @@ public interface IShopService {
      */
     void applyRefund(ShopOrder shopOrder);
 
-    List<ShopGoodsActivityListedVo> secKillGoodsList();
+    List<ShopGoodsActivityListedVo> secKillGoodsList(String name);
 
     void deleteOrder(ShopOrder shopOrder);
+
+    void deleteCart(String[] id);
 }

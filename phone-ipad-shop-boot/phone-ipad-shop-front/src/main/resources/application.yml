@@ -1,7 +1,7 @@
 # 项目配置
 like:
   # 上传目录
-  upload-directory: D:/project/手机平板商城小程序/phone-ipad-shop-boot/uploads/
+  upload-directory: D:/project/phone-ipad-shop/phone-ipad-shop-boot/uploads/
   # Swagger配置
   swagger:
     # 是否开启swagger

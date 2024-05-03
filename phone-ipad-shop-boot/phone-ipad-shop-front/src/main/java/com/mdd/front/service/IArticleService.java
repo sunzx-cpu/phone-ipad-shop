@@ -1,6 +1,7 @@
 package com.mdd.front.service;
 
 import com.mdd.common.core.PageResult;
+import com.mdd.front.validate.article.ArticleCreateValidate;
 import com.mdd.front.validate.article.ArticleSearchValidate;
 import com.mdd.front.validate.common.PageValidate;
 import com.mdd.front.vo.article.ArticleCateVo;
@@ -72,4 +73,5 @@ public interface IArticleService {
      */
     void cancelCollect(Integer articleId, Integer userId);
 
+    void addArticle(ArticleCreateValidate createValidate);
 }

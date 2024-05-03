@@ -2,6 +2,7 @@ package com.mdd.admin.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.mdd.admin.service.IShopGoodsActivityService;
 import com.mdd.admin.validate.commons.PageValidate;
@@ -15,53 +16,56 @@ import com.mdd.common.entity.shop.ShopGoodsActivity;
 import com.mdd.common.mapper.shop.ShopGoodsActivityMapper;
 import com.mdd.common.util.TimeUtils;
 import org.springframework.beans.BeanUtils;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
 import javax.annotation.Resource;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
 
 /**
  * 商品活动实现类
+ *
  * @author LikeAdmin
  */
 @Service
 public class ShopGoodsActivityServiceImpl implements IShopGoodsActivityService {
-        
+
     @Resource
     ShopGoodsActivityMapper shopGoodsActivityMapper;
 
     /**
      * 商品活动列表
      *
-     * @author LikeAdmin
-     * @param pageValidate 分页参数
+     * @param pageValidate   分页参数
      * @param searchValidate 搜索参数
      * @return PageResult<ShopGoodsActivityListedVo>
+     * @author LikeAdmin
      */
     @Override
     public PageResult<ShopGoodsActivityListedVo> list(PageValidate pageValidate, ShopGoodsActivitySearchValidate searchValidate) {
-        Integer page  = pageValidate.getPageNo();
+        Integer page = pageValidate.getPageNo();
         Integer limit = pageValidate.getPageSize();
 
         QueryWrapper<ShopGoodsActivity> queryWrapper = new QueryWrapper<>();
         queryWrapper.orderByDesc(Arrays.asList("sort", "id"));
 
         shopGoodsActivityMapper.setSearch(queryWrapper, searchValidate, new String[]{
-            "=:goodsId@goods_id:str",
-            "like:name:str",
-            "datetime:startTimeStart-startTimeEnd@start_time:str",
-            "datetime:endTimeStart-endTimeEnd@end_time:str",
-            "=:endFlag@end_flag:long",
-            "=:sort:long",
+                "=:goodsId@goods_id:str",
+                "like:name:str",
+                "datetime:startTimeStart-startTimeEnd@start_time:str",
+                "datetime:endTimeStart-endTimeEnd@end_time:str",
+                "=:endFlag@end_flag:long",
+                "=:sort:long",
         });
 
         IPage<ShopGoodsActivity> iPage = shopGoodsActivityMapper.selectPage(new Page<>(page, limit), queryWrapper);
 
         List<ShopGoodsActivityListedVo> list = new LinkedList<>();
-        for(ShopGoodsActivity item : iPage.getRecords()) {
+        for (ShopGoodsActivity item : iPage.getRecords()) {
             ShopGoodsActivityListedVo vo = new ShopGoodsActivityListedVo();
             BeanUtils.copyProperties(item, vo);
             vo.setCreateTime(TimeUtils.timestampToDate(item.getCreateTime()));
@@ -75,16 +79,16 @@ public class ShopGoodsActivityServiceImpl implements IShopGoodsActivityService {
     /**
      * 商品活动详情
      *
-     * @author LikeAdmin
      * @param id 主键参数
      * @return ShopGoodsActivity
+     * @author LikeAdmin
      */
     @Override
     public ShopGoodsActivityDetailVo detail(Integer id) {
         ShopGoodsActivity model = shopGoodsActivityMapper.selectOne(
                 new QueryWrapper<ShopGoodsActivity>()
-                    .eq("id", id)
-                    .last("limit 1"));
+                        .eq("id", id)
+                        .last("limit 1"));
 
         Assert.notNull(model, "数据不存在");
 
@@ -96,8 +100,8 @@ public class ShopGoodsActivityServiceImpl implements IShopGoodsActivityService {
     /**
      * 商品活动新增
      *
-     * @author LikeAdmin
      * @param createValidate 参数
+     * @author LikeAdmin
      */
     @Override
     public void add(ShopGoodsActivityCreateValidate createValidate) {
@@ -118,15 +122,15 @@ public class ShopGoodsActivityServiceImpl implements IShopGoodsActivityService {
     /**
      * 商品活动编辑
      *
-     * @author LikeAdmin
      * @param updateValidate 参数
+     * @author LikeAdmin
      */
     @Override
     public void edit(ShopGoodsActivityUpdateValidate updateValidate) {
         ShopGoodsActivity model = shopGoodsActivityMapper.selectOne(
                 new QueryWrapper<ShopGoodsActivity>()
-                    .eq("id",  updateValidate.getId())
-                    .last("limit 1"));
+                        .eq("id", updateValidate.getId())
+                        .last("limit 1"));
 
         Assert.notNull(model, "数据不存在!");
 
@@ -146,19 +150,28 @@ public class ShopGoodsActivityServiceImpl implements IShopGoodsActivityService {
     /**
      * 商品活动删除
      *
-     * @author LikeAdmin
      * @param id 主键ID
+     * @author LikeAdmin
      */
     @Override
     public void del(Integer id) {
         ShopGoodsActivity model = shopGoodsActivityMapper.selectOne(
                 new QueryWrapper<ShopGoodsActivity>()
-                    .eq("id", id)
-                    .last("limit 1"));
+                        .eq("id", id)
+                        .last("limit 1"));
 
         Assert.notNull(model, "数据不存在!");
 
         shopGoodsActivityMapper.delete(new QueryWrapper<ShopGoodsActivity>().eq("id", id));
     }
 
+    @Scheduled(fixedDelay = 3000)
+    public void autoSetActivity() {
+        List<ShopGoodsActivity> activityList = shopGoodsActivityMapper.selectList(Wrappers.<ShopGoodsActivity>lambdaQuery()
+                .le(ShopGoodsActivity::getEndTime, new Date()));
+        activityList.forEach(item -> {
+            item.setEndFlag("1");
+            shopGoodsActivityMapper.updateById(item);
+        });
+    }
 }

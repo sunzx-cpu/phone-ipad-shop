@@ -38,15 +38,21 @@
 	export default {
 		data() {
 			return {
-				couponList: []
+				couponList: [],
+				orderPrice: 0
 			}
 		},
-		onLoad() {
+		onLoad(e) {
+			this.orderPrice = e.price
 			this.getMyCouponList()
 		},
 		methods: {
 			// 使用优惠券
 			useCoupon(item) {
+				if (this.orderPrice < item.minPrice) {
+					uni.$u.toast('无法使用该优惠券')
+					return
+				}
 				userStore.couponPrice = item.price
 				userStore.couponId = item.id
 				uni.navigateBack({

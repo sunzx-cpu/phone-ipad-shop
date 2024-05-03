@@ -7,6 +7,7 @@ import com.mdd.common.validator.annotation.IDMust;
 import com.mdd.front.LikeFrontThreadLocal;
 import com.mdd.front.service.IArticleService;
 import com.mdd.front.validate.article.ArticleCollectValidate;
+import com.mdd.front.validate.article.ArticleCreateValidate;
 import com.mdd.front.validate.article.ArticleSearchValidate;
 import com.mdd.front.validate.common.PageValidate;
 import com.mdd.front.vo.article.ArticleCateVo;
@@ -15,6 +16,7 @@ import com.mdd.front.vo.article.ArticleDetailVo;
 import com.mdd.front.vo.article.ArticleListedVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
+import lombok.extern.java.Log;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -87,4 +89,10 @@ public class ArticleController {
         return AjaxResult.success();
     }
 
+    @PostMapping("/addArticle")
+    @ApiOperation(value="文章新增")
+    public AjaxResult<Object> addArticle(@Validated @RequestBody ArticleCreateValidate createValidate) {
+        iArticleService.addArticle(createValidate);
+        return AjaxResult.success();
+    }
 }

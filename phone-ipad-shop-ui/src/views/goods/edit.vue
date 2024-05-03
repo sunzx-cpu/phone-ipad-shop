@@ -225,6 +225,12 @@ const formRules = {
 const changeSpecType = async () => {
     const data: any = await specLists()
     formData.attrs = data.lists
+    formData.attrs.forEach((item) => {
+        item.attrName = item.specName
+        item.attrValue = item.specValue
+        item.price = 0
+        item.stock = 0
+    })
 }
 
 const handleSubmit = async () => {

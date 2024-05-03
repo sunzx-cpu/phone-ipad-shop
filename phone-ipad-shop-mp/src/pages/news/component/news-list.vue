@@ -24,6 +24,7 @@ const props = withDefaults(
         cid: number
         i: number
         index: number
+		refrash: boolean
     }>(),
     {
         cid: 0
@@ -35,13 +36,16 @@ const dataList = ref([])
 const isFirst = ref<boolean>(true)
 
 watch(
-    () => props.index,
+    () => [props.index, props.refrash],
     async () => {
         await nextTick()
         if (props.i == props.index && isFirst.value) {
             isFirst.value = false
             paging.value?.reload()
         }
+		if (props.i == props.index && props.refrash == true) {
+			paging.value?.reload()
+		}
     },
     { immediate: true }
 )

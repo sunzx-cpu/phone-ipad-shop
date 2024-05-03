@@ -209,8 +209,8 @@ export function applyRefund(data : any) {
 /**
  * @description 查询秒杀商品列表
  */
-export function getSecKillsGoodsList() {
-	return request.get({ url: '/shop/secKillGoodsList'})
+export function getSecKillsGoodsList(data : any) {
+	return request.get({ url: '/shop/secKillGoodsList', data: data})
 }
 
 /**
@@ -218,4 +218,11 @@ export function getSecKillsGoodsList() {
  */
 export function deleteOrder(data : any) {
 	return request.post({ url: '/shop/deleteOrder', data: data}, { isAuth: true })
+}
+
+/**
+ * @description 删除订单
+ */
+export function deleteCart(data : any) {
+	return request.get({ url: '/shop/deleteCart', data: data}, { isAuth: true })
 }

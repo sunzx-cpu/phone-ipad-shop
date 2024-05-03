@@ -39,6 +39,9 @@ public class ShopCouponUserListedVo implements Serializable {
     @ApiModelProperty(value = "面值")
     private Long price;
 
+    @ApiModelProperty(value = "最小使用金额")
+    private Long minPrice;
+
     @ApiModelProperty(value = "使用说明")
     private String instr;
 

@@ -19,6 +19,6 @@ public class ShopAddressSearchValidate implements Serializable {
     private String phone;
 
     @ApiModelProperty(value = "是否默认")
-    private String isDefault;
+    private Integer isDefault;
 
 }

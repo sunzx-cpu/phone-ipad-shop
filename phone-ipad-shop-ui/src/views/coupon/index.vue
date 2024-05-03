@@ -24,6 +24,7 @@
                 <el-table-column label="名称" prop="name" min-width="100" />
                 <el-table-column label="标签" prop="tag" min-width="100" />
                 <el-table-column label="面值" prop="price" min-width="100" />
+                <el-table-column label="最小使用金额" prop="minPrice" min-width="100" />
                 <el-table-column label="使用说明" prop="instr" min-width="100" />
                 <el-table-column label="开始时间" prop="startTime" min-width="100" />
                 <el-table-column label="结束时间" prop="endTime" min-width="100" />

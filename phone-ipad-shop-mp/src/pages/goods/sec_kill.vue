@@ -12,25 +12,25 @@
 				<view class="title">
 					<span class="clamp">{{item.goodsName}}</span>
 					<view class="countdown">
-						<uni-countdown :show-day="false" :day="secKillCountDown.days" :hour="secKillCountDown.hours"
-							:minute="secKillCountDown.minutes" :second="secKillCountDown.seconds" color="#FFFFFF"
+						<uni-countdown :show-day="false" :day="item.secKillCountDown.days" :hour="item.secKillCountDown.hours"
+							:minute="item.secKillCountDown.minutes" :second="item.secKillCountDown.seconds" color="#FFFFFF"
 							background-color="#333333" />
 					</view>
 				</view>
 				<view class="desc">
 					<span class="left">限购{{item.limitBuy}}份</span>
-					<span class="middle"
-						v-if="item.buyNum  > item.stock">即将抢光(仅剩{{item.stock}}份)</span>
+					<span class="middle" v-if="item.buyNum  > item.stock">即将抢光(仅剩{{item.stock}}份)</span>
 					<span class="middle" v-else>{{item.stock}}份可售</span>
 					<span class="right">{{item.buyNum}}人已购</span>
 				</view>
 				<view class="price-box">
 					<text class="price">{{item.cprice}}</text>
 					<text class="list-price">{{item.price}}</text>
-					<span class="button-base" @click="clickAddToCart(item)" v-if="item.endFlag === '0' && item.cartNum==0">立即秒杀</span>
-					<uni-number-box class="step" v-if="item.endFlag === '0' && item.cartNum>0" :min="0" :max="item.limitBuy"
-						v-model="item.cartNum" :isMax="item.cartNum>=item.limitBuy?true:false" :isMin="item.cartNum===0"
-						:index="index" @change="numberChange(item)"></uni-number-box>
+					<span class="button-base" @click="clickAddToCart(item)"
+						v-if="item.endFlag === '0' && item.cartNum==0">立即秒杀</span>
+					<uni-number-box class="step" v-if="item.endFlag === '0' && item.cartNum>0" :min="0"
+						:max="item.limitBuy" v-model="item.cartNum" :isMax="item.cartNum>=item.limitBuy?true:false"
+						:isMin="item.cartNum===0" :index="index" @change="numberChange(item)"></uni-number-box>
 
 					<span class="button-base disabled" v-if="item.endFlag === '1'">已结束</span>
 				</view>
@@ -45,30 +45,40 @@
 	import { reactive, ref } from 'vue'
 	import cashier from "@/components/cashier.vue"
 	import { getCountDownTimes } from '@/utils/util'
+	import { onLoad } from '@dcloudio/uni-app'
 
 	const secKillGoodsList = ref([]) // 秒杀商品
 	const secKillCountDown = ref({}) // 倒计时
 	const cartList = ref({})
 
+	onLoad((options : any) => {
+		getSecKillGoodsList(options.activityName)
+	})
+
 	//首页秒杀
-	const getSecKillGoodsList = async () => {
-		const data = await getSecKillsGoodsList()
+	const getSecKillGoodsList = async (activityName) => {
+		const data = await getSecKillsGoodsList({
+			name: activityName
+		})
 		secKillGoodsList.value = data
 		//如果有多个同时进行的秒杀活动，使用第一个秒杀活动做为倒计时
 		if (secKillGoodsList.value.length > 0) {
-			let secKillGoods = secKillGoodsList.value[0];
-			var endTimeStr = secKillGoods.endTime;
-			var endTime = new Date(Date.parse(endTimeStr));
-			var startTimeStr = secKillGoods.startTime;
-			var startTime = new Date(Date.parse(startTimeStr));
-			var diff = getCountDownTimes(secKillGoods.endTime);
-			console.log(diff)
-			secKillCountDown.value = {
-				days: diff[0],
-				hours: diff[1],
-				minutes: diff[2],
-				seconds: diff[3]
-			}
+			secKillGoodsList.value.forEach(item => {
+				let secKillGoods = item;
+				var endTimeStr = secKillGoods.endTime;
+				var endTime = new Date(Date.parse(endTimeStr));
+				var startTimeStr = secKillGoods.startTime;
+				var startTime = new Date(Date.parse(startTimeStr));
+				var diff = getCountDownTimes(secKillGoods.endTime);
+				console.log(diff)
+				item.secKillCountDown = {
+					days: diff[0],
+					hours: diff[1],
+					minutes: diff[2],
+					seconds: diff[3]
+				}
+			})
+
 		}
 	}
 
@@ -95,7 +105,7 @@
 			selectCartList()
 		})
 	}
-	
+
 	function selectCartList() {
 		getCartList().then(res => {
 			cartList.value = res
@@ -110,7 +120,6 @@
 		})
 	}
 
-	getSecKillGoodsList()
 	selectCartList()
 </script>
 

@@ -13,7 +13,7 @@ public class ShopAddressListedVo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @ApiModelProperty(value = "主键")
-    private Integer id;
+    private Long id;
 
     @ApiModelProperty(value = "用户ID")
     private Integer userId;
@@ -43,7 +43,7 @@ public class ShopAddressListedVo implements Serializable {
     private Long postCode;
 
     @ApiModelProperty(value = "是否默认")
-    private String isDefault;
+    private Integer isDefault;
 
     @ApiModelProperty(value = "创建时间")
     private String createTime;

@@ -3,6 +3,7 @@ package com.mdd.front.service.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.RandomUtil;
+import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson2.JSONArray;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -238,7 +239,7 @@ public class IShopServiceImpl implements IShopService {
             shopCartMapper.delete(Wrappers.<ShopCart>lambdaQuery()
                     .eq(ShopCart::getUserId, shopOrder.getUserId())
                     .eq(ShopCart::getGoodsId, item.getGoodsId())
-                    .eq(ShopCart::getAttrId, item.getAttrId()));
+                    .eq(item.getAttrId() != null, ShopCart::getAttrId, item.getAttrId()));
         });
         return shopOrder;
     }
@@ -429,7 +430,7 @@ public class IShopServiceImpl implements IShopService {
             ShopOrder shopOrder = new ShopOrder();
             shopOrder.setId(shopAppraises.get(0).getOrderId());
             shopOrder.setStatus(4);
-            shopOrder.setFinishTime(System.currentTimeMillis()/ 1000);
+            shopOrder.setFinishTime(System.currentTimeMillis() / 1000);
             shopOrderMapper.updateById(shopOrder);
         }
     }
@@ -514,6 +515,7 @@ public class IShopServiceImpl implements IShopService {
             item.setName(shopCoupon.getName());
             item.setTag(shopCoupon.getTag());
             item.setPrice(shopCoupon.getPrice());
+            item.setMinPrice(shopCoupon.getMinPrice());
             item.setInstr(shopCoupon.getInstr());
             item.setStartTime(shopCoupon.getStartTime());
             item.setEndTime(shopCoupon.getEndTime());
@@ -531,8 +533,10 @@ public class IShopServiceImpl implements IShopService {
     }
 
     @Override
-    public List<ShopGoodsActivityListedVo> secKillGoodsList() {
-        List<ShopGoodsActivity> activityList = shopGoodsActivityMapper.selectList(Wrappers.<ShopGoodsActivity>lambdaQuery());
+    public List<ShopGoodsActivityListedVo> secKillGoodsList(String name) {
+        List<ShopGoodsActivity> activityList = shopGoodsActivityMapper.selectList(Wrappers.<ShopGoodsActivity>lambdaQuery()
+                .eq(StrUtil.isNotBlank(name),ShopGoodsActivity::getName, name)
+                .eq(ShopGoodsActivity::getEndFlag, "0"));
         List<ShopGoodsActivityListedVo> list = BeanUtil.copyToList(activityList, ShopGoodsActivityListedVo.class);
         list.forEach(item -> {
             ShopGoods goods = shopGoodsMapper.selectById(item.getGoodsId());
@@ -572,5 +576,10 @@ public class IShopServiceImpl implements IShopService {
     @Override
     public void deleteOrder(ShopOrder shopOrder) {
         shopOrderMapper.deleteById(shopOrder.getId());
+    }
+
+    @Override
+    public void deleteCart(String[] ids) {
+        shopCartMapper.deleteBatchIds(Arrays.asList(ids));
     }
 }

@@ -25,6 +25,9 @@ public class ShopCouponCreateValidate implements Serializable {
     @ApiModelProperty(value = "面值")
     private Long price;
 
+    @ApiModelProperty(value = "最小使用金额")
+    private Long minPrice;
+
     @NotNull(message = "explain参数缺失")
     @ApiModelProperty(value = "使用说明")
     private String instr;

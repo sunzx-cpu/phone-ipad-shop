@@ -57,7 +57,7 @@ public class UserController {
     }
 
     @Log(title = "用户删除")
-    @PostMapping("/delete")
+    @GetMapping("/delete")
     @ApiOperation(value="用户删除")
     public AjaxResult<Object> delete(@Validated @IDMust() @RequestParam("id") Integer id) {
         iUserService.delete(id);

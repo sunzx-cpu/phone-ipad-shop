@@ -103,24 +103,29 @@
 	const totalPrice = computed(() => {
 		if (userStore.couponPrice) {
 			orderInfo.value.totalPrice = parseFloat(orderInfo.value.totalPrice - parseInt(userStore.couponPrice)).toFixed(2)
-			return orderInfo.value.totalPrice
+			return orderInfo.value.totalPrice < 0 ? 0 : orderInfo.value.totalPrice
 		}
 		return parseFloat(orderInfo.value.totalPrice).toFixed(2);
 	})
 
 	onLoad((options : any) => {
+		userStore.couponPrice = ""
+		userStore.couponId = ""
 		const data = reactive(JSON.parse(options.orderInfo))
 		orderInfo.value = data
 	})
 
 	const addAddress = async () => {
 		uni.navigateTo({
-			url: '/pages/address/address?orderInfo=' + JSON.stringify(orderInfo.value)
+			url: '/pages/address/select-address?orderInfo=' + JSON.stringify(orderInfo.value)
 		})
 	}
 
 	const submitOrder = async () => {
-		if (!orderInfo.value.deliveryAddress) uni.$u.toast('请选择收货地址')
+		if (!orderInfo.value.deliveryAddress) {
+			uni.$u.toast('请选择收货地址')
+			return
+		}
 		const order = await createOrder(orderInfo.value)
 		order.couponId = userStore.couponId
 		uni.redirectTo({
@@ -130,7 +135,7 @@
 	
 	function toSelectCoupon() {
 		uni.navigateTo({
-			url: '/pages/coupon/select_coupon'
+			url: '/pages/coupon/select_coupon?price=' + orderInfo.value.totalPrice
 		})
 	}
 </script>

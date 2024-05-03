@@ -2,17 +2,17 @@
 	<view>
 		<u-swipe-action :show="show" :index="index" v-for="(res, index) in siteList" :key="res.id"
 			@click="deleteAddress" @open="open" :options="options">
-			<view class="item" @click.stop="selectAddress(res)">
+			<view class="item">
 				<view class="top">
 					<view class="name">{{ res.realName }}</view>
 					<view class="phone">{{ res.phone }}</view>
 					<view class="tag">
-						<text :class="{ red:res.isDefault === '1' }" v-if="res.isDefault === '1'">默认</text>
+						<text :class="{ red:res.isDefault === 1 }" v-if="res.isDefault === 1">默认</text>
 					</view>
 				</view>
 				<view class="bottom">
 					{{ res.province + res.city + res.district + res.detail }}
-					<u-icon name="edit-pen" :size="40" color="#999999" @click.stop="updateAddress(res.id)"></u-icon>
+					<u-icon name="edit-pen" :size="40" color="#999999" @click="updateAddress(res.id)"></u-icon>
 				</view>
 			</view>
 		</u-swipe-action>

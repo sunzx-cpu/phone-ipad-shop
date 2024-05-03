@@ -23,7 +23,8 @@
 				<view class="total">
 					合计：￥<span style="color:red">{{totalPrice}}</span>
 				</view>
-				<view class="buy btn u-line-1" @click="buy">结算</view>
+				<view class="buy btn u-line-1" style="margin-right: 10rpx;" @click="buy">结算</view>
+				<view class="del btn u-line-1" @click="delCart">删除</view>
 			</view>
 		</view>
 		<tabbar />
@@ -32,7 +33,7 @@
 
 <script lang="ts" setup>
 	import { ref } from 'vue'
-	import { getCartList, previewOrder } from '@/api/shop'
+	import { getCartList, previewOrder, deleteCart } from '@/api/shop'
 
 	const shopCartModRef = ref();
 	const cartList = ref<any>([])
@@ -106,6 +107,39 @@
 			url: '/pages/order/previewOrder?orderInfo=' + JSON.stringify(orderInfo)
 		})
 	}
+	
+	// 删除购物车
+	const delCart = async () => {
+		uni.showModal({
+			title: '温馨提示',
+			content: '是否确认删除？',
+			cancelText: '取消',
+			confirmText: '确定',
+			success: (async res => {
+				if (res.confirm) {
+					deleteCart({
+						ids: cartList.value.map(m => m.id).join(",")
+					})
+					uni.$u.toast('删除成功')
+					cartList.value = await getCartList()
+					const isChecked = cartList.value.map(m => m.checked ? 1 : 0)
+					if (isChecked.includes(0)) {
+						checked.value = false
+					} else {
+						checked.value = true
+						let price = 0
+						cartList.value.forEach((item) => {
+							if (item.checked) {
+								price += (item.cprice || item.price) * item.cartNum
+							}
+						})
+						totalPrice.value = price
+					}
+				}
+			})
+		})
+		
+	}
 
 	init()
 </script>
@@ -144,14 +178,17 @@
 			}
 
 			.btn {
-				line-height: 70rpx;
-				padding: 0 80rpx;
+				line-height: 60rpx;
+				padding: 0 40rpx;
 				border-radius: 36rpx;
 				color: #ffffff;
 			}
 
 			.buy {
 				background-color: #eb766e;
+			}
+			.del {
+				background-color: #ff0000;
 			}
 		}
 	}

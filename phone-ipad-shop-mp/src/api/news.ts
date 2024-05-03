@@ -50,3 +50,11 @@ export function cancelCollect(data: { articleId: number }) {
 export function getCollect(data : any) {
     return request.get({ url: '/article/collectList', data }, { isAuth: true })
 }
+
+/**
+ * @description 文章新增
+ * @return { Promise }
+ */
+export function addArticle(data : any) {
+    return request.post({ url: '/article/addArticle', data: data }, { isAuth: true })
+}

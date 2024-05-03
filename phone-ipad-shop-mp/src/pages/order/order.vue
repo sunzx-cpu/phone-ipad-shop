@@ -44,39 +44,29 @@
 							</view>
 
 							<u-line dashed></u-line>
-							<view class="item-btom" v-if="item.status===1||item.status===2||item.status===3">
-								<view @click="applyRefund(item)">
+							<view class="item-btom">
+								<view @click="applyRefund(item)"
+									v-if="item.status===1||item.status===2||item.status===3">
 									<view class="item-btom-btn">申请退款</view>
 								</view>
-							</view>
-
-							<view class="item-btom" v-if="item.status == 0">
-								<view @click="cancelClick(item)">
+								<view @click="cancelClick(item)" v-if="item.status == 0">
 									<view class="item-btom-btn">取消</view>
 								</view>
-								<view @click="payClick(item)">
+								<view @click="payClick(item)" v-if="item.status == 0">
 									<view class="item-btom-btn pay">支付</view>
 								</view>
-							</view>
-
-							<view class="item-btom" v-if="item.status == 2">
-								<view @click="receiveClick(item)">
+								<view @click="receiveClick(item)" v-if="item.status == 2">
 									<view class="item-btom-btn receive">确认收货</view>
 								</view>
-							</view>
-							
-							<view class="item-btom" v-if="item.status == 6">
-								<view @click="cancelClick(item)">
+								<view @click="cancelClick(item)" v-if="item.status == 6">
 									<view class="item-btom-btn">取消申请</view>
 								</view>
-							</view>
-
-							<view class="item-btom" v-if="item.status == 3">
-								<view class="item-btom-btn evaluate" @click="evaluateClick(item)">评价</view>
-							</view>
-							
-							<view class="item-btom" v-if="item.status == 4">
-								<view class="item-btom-btn evaluate" @click="deleteClick(item)">删除订单</view>
+								<view @click="evaluateClick(item)" v-if="item.status == 3">
+									<view class="item-btom-btn evaluate">评价</view>
+								</view>
+								<view @click="deleteClick(item)" v-if="item.status == 4">
+									<view class="item-btom-btn evaluate">删除订单</view>
+								</view>
 							</view>
 						</view>
 					</view>
@@ -208,7 +198,7 @@
 			}
 		})
 	}
-	
+
 	function deleteClick(order) {
 		uni.showModal({
 			title: '温馨提示',

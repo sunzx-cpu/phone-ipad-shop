@@ -17,6 +17,7 @@ import com.mdd.common.util.StringUtils;
 import com.mdd.common.util.TimeUtils;
 import com.mdd.common.util.UrlUtils;
 import com.mdd.front.service.IArticleService;
+import com.mdd.front.validate.article.ArticleCreateValidate;
 import com.mdd.front.validate.article.ArticleSearchValidate;
 import com.mdd.front.validate.common.PageValidate;
 import com.mdd.front.vo.article.ArticleCateVo;
@@ -270,4 +271,27 @@ public class ArticleServiceImpl implements IArticleService {
         articleCollectMapper.updateById(articleCollect);
     }
 
+    /**
+     * 文章新增
+     *
+     * @author fzr
+     * @param createValidate 文章参数
+     */
+    @Override
+    public void addArticle(ArticleCreateValidate createValidate) {
+        Article model = new Article();
+        model.setCid(createValidate.getCid());
+        model.setTitle(createValidate.getTitle());
+        model.setImage(UrlUtils.toRelativeUrl(createValidate.getImage()));
+        model.setIntro(createValidate.getIntro());
+        model.setContent(createValidate.getContent());
+        model.setSummary(createValidate.getSummary());
+        model.setSort(createValidate.getSort());
+        model.setIsShow(createValidate.getIsShow());
+        model.setAuthor(createValidate.getAuthor());
+        model.setVisit(createValidate.getVisit());
+        model.setCreateTime(TimeUtils.timestamp());
+        model.setUpdateTime(TimeUtils.timestamp());
+        articleMapper.insert(model);
+    }
 }

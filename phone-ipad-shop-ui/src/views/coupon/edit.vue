@@ -12,6 +12,9 @@
                 <el-form-item label="面值" prop="price">
                     <el-input-number v-model="formData.price" :max="9999" />
                 </el-form-item>
+                <el-form-item label="最小使用金额" prop="minPrice">
+                    <el-input-number v-model="formData.minPrice" :max="9999" />
+                </el-form-item>
                 <el-form-item label="使用说明" prop="instr">
                     <el-input v-model="formData.instr" placeholder="请输入使用说明" />
                 </el-form-item>
@@ -54,7 +57,8 @@ const formData = reactive({
     price: 0,
     instr: '',
     startTime: '',
-    endTime: ''
+    endTime: '',
+    minPrice: ''
 })
 
 const formRules = {
@@ -83,6 +87,13 @@ const formRules = {
         {
             required: true,
             message: '请输入面值',
+            trigger: ['blur']
+        }
+    ],
+    minPrice: [
+        {
+            required: true,
+            message: '请输入最小使用金额',
             trigger: ['blur']
         }
     ],

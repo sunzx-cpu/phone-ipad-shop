@@ -27,16 +27,16 @@
                     <template #icon>
                         <icon name="el-icon-Plus" />
                     </template>
-                    新增
-                </el-button>
-            </div> -->
+新增
+</el-button>
+</div> -->
             <el-table class="mt-4" size="large" v-loading="pager.loading" :data="pager.lists">
                 <el-table-column label="用户ID" prop="userId" min-width="100" />
                 <el-table-column label="收货人姓名" prop="realName" min-width="100" />
                 <el-table-column label="收货人电话" prop="phone" min-width="100" />
                 <el-table-column label="收货人所在省" prop="province" min-width="100" />
                 <el-table-column label="收货人所在市" prop="city" min-width="100" />
-                <el-table-column label="城市id" prop="cityId" min-width="100" />
+                <!-- <el-table-column label="城市id" prop="cityId" min-width="100" /> -->
                 <el-table-column label="收货人所在区" prop="district" min-width="100" />
                 <el-table-column label="收货人详细地址" prop="detail" min-width="100" />
                 <el-table-column label="邮编" prop="postCode" min-width="100" />
