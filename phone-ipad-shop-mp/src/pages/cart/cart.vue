@@ -99,11 +99,15 @@
 			}
 			orderInfos.push(params)
 		})
+		if (orderInfos.length === 0) {
+			uni.$u.toast('请选择商品')
+			return
+		}
 		// 预下单
 		const orderInfo = await previewOrder({
 			orderInfos: orderInfos
 		})
-		uni.navigateTo({
+		uni.redirectTo({
 			url: '/pages/order/previewOrder?orderInfo=' + JSON.stringify(orderInfo)
 		})
 	}

@@ -11,7 +11,7 @@
  Target Server Version : 80100 (8.1.0)
  File Encoding         : 65001
 
- Date: 03/05/2024 19:19:27
+ Date: 15/05/2024 14:42:09
 */
 
 SET NAMES utf8mb4;
@@ -783,7 +783,7 @@ CREATE TABLE `la_shop_appraise`  (
 -- ----------------------------
 -- Records of la_shop_appraise
 -- ----------------------------
-INSERT INTO `la_shop_appraise` VALUES (2, 1, 2, '2024033120165234014', 8, 4, '委屈发士大夫灌水灌水', '', 1711887870, 1713495682, '的法国队撒旦发射点');
+INSERT INTO `la_shop_appraise` VALUES (2, 1, 2, '2024033120165234014', 8, 4, '委屈发士大夫灌水灌水', '', 1711887870, 1715754991, '的法国队撒旦发射点sdfsd ');
 
 -- ----------------------------
 -- Table structure for la_shop_cart
@@ -800,7 +800,7 @@ CREATE TABLE `la_shop_cart`  (
   `attr_id` int NULL DEFAULT NULL COMMENT '商品属性id',
   `cprice` decimal(8, 2) NULL DEFAULT NULL COMMENT '优惠价格',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 29 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '购物车表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 37 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '购物车表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_cart
@@ -896,8 +896,8 @@ CREATE TABLE `la_shop_coupon_user`  (
 -- ----------------------------
 -- Records of la_shop_coupon_user
 -- ----------------------------
-INSERT INTO `la_shop_coupon_user` VALUES (1, 1, 1, 0, 0, 1);
-INSERT INTO `la_shop_coupon_user` VALUES (2, 1, 2, 0, 0, 0);
+INSERT INTO `la_shop_coupon_user` VALUES (1, 1, 1, 0, 0, 0);
+INSERT INTO `la_shop_coupon_user` VALUES (2, 1, 2, 0, 0, 1);
 
 -- ----------------------------
 -- Table structure for la_shop_goods
@@ -953,9 +953,9 @@ CREATE TABLE `la_shop_goods_activity`  (
 -- ----------------------------
 -- Records of la_shop_goods_activity
 -- ----------------------------
-INSERT INTO `la_shop_goods_activity` VALUES (1, 10, '促销限购活动', '2024-05-03 12:00:00', '2024-05-03 14:00:00', 1, 1, 1713517963, 1714710777, 2, 5499.00);
+INSERT INTO `la_shop_goods_activity` VALUES (1, 10, '促销限购活动', '2024-05-15 09:00:00', '2024-05-15 11:00:00', 1, 1, 1713517963, 1715745525, 2, 5499.00);
 INSERT INTO `la_shop_goods_activity` VALUES (2, 8, '大甩卖', '2024-05-03 12:00:00', '2024-05-03 14:00:00', 1, 0, 1713518678, 1714710827, 1, 7499.00);
-INSERT INTO `la_shop_goods_activity` VALUES (3, 8, '促销限购活动', '2024-05-03 12:00:00', '2024-05-03 16:00:00', 1, 1, 1714710109, 1714710790, 1, 5999.00);
+INSERT INTO `la_shop_goods_activity` VALUES (3, 8, '促销限购活动', '2024-05-15 11:00:00', '2024-05-16 16:00:00', 0, 1, 1714710109, 1715745499, 1, 5999.00);
 
 -- ----------------------------
 -- Table structure for la_shop_goods_attr
@@ -1050,7 +1050,7 @@ CREATE TABLE `la_shop_order`  (
   `after_sale_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '退款说明',
   `image_url_list` varchar(1000) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '上传凭证',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_order
@@ -1059,6 +1059,12 @@ INSERT INTO `la_shop_order` VALUES (6, 1, '2024041915471982601', 6, 0, 1, 5994.0
 INSERT INTO `la_shop_order` VALUES (8, 1, '2024041919000865016', 3, 0, 1, 5494.00, 1713524420, 0, 0, 1713524415, 1713524458, '张三', '13333333333', '北京市北京市东城区XX路00号', NULL, NULL, NULL, NULL, NULL);
 INSERT INTO `la_shop_order` VALUES (9, 1, '2024050311502634483', 0, NULL, 1, 7999.00, 0, 0, 0, 1714708229, 1714708229, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 INSERT INTO `la_shop_order` VALUES (10, 1, '2024050311580136497', 1, 1, 1, 7989.00, 1714708698, 0, 0, 1714708691, 1714708691, '张三', '18888888888', '北京市北京市海淀区xx路99号', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (11, 1, '2024051513004246326', 0, NULL, 1, 7989.00, 0, 0, 0, 1715749249, 1715749249, '张三', '18888888888', '北京市北京市海淀区xx路99号', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (12, 1, '2024051513011832567', 0, NULL, 1, 5997.00, 0, 0, 0, 1715749284, 1715749284, '张三', '18888888888', '北京市北京市海淀区xx路99号', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (13, 1, '2024051513131905172', 0, NULL, 1, 5989.00, 0, 0, 0, 1715750026, 1715750026, '张三', '18888888888', '北京市北京市朝阳区xx路88号', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (14, 1, '2024051513192014073', 1, 0, 1, 7989.00, 1715750376, 0, 0, 1715750370, 1715750370, '张三', '18888888888', '北京市北京市海淀区xx路99号', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (15, 1, '2024051514275849957', 1, 0, 1, 7989.00, 1715754492, 0, 0, 1715754487, 1715754487, '张三', '18888888888', '北京市北京市海淀区xx路99号', NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `la_shop_order` VALUES (16, 1, '2024051514320854528', 1, 0, 1, 6989.00, 1715754763, 0, 0, 1715754745, 1715754745, '张三', '18888888888', '北京市北京市朝阳区xx路88号', NULL, NULL, NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for la_shop_order_info
@@ -1078,7 +1084,7 @@ CREATE TABLE `la_shop_order_info`  (
   `update_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '更新时间',
   `attr_id` int NULL DEFAULT NULL COMMENT '商品属性id',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单详情表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '商品订单详情表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_shop_order_info
@@ -1088,6 +1094,12 @@ INSERT INTO `la_shop_order_info` VALUES (7, 7, '2024041915575986451', 10, 'Apple
 INSERT INTO `la_shop_order_info` VALUES (8, 8, '2024041919000865016', 10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'http://127.0.0.1:8084/api/uploads/image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', 5499.00, 1, 0, 1713524415, 1713524415, NULL);
 INSERT INTO `la_shop_order_info` VALUES (9, 9, '2024050311502634483', 8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'http://127.0.0.1:8084/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', 7999.00, 1, 0, 1714708229, 1714708229, NULL);
 INSERT INTO `la_shop_order_info` VALUES (10, 10, '2024050311580136497', 8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'http://127.0.0.1:8084/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', 7999.00, 1, 0, 1714708691, 1714708691, NULL);
+INSERT INTO `la_shop_order_info` VALUES (11, 11, '2024051513004246326', 10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'http://127.0.0.1:8084/api/uploads/image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', 7999.00, 1, 0, 1715749249, 1715749249, 1);
+INSERT INTO `la_shop_order_info` VALUES (12, 12, '2024051513011832567', 8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'http://127.0.0.1:8084/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', 5999.00, 1, 0, 1715749284, 1715749284, NULL);
+INSERT INTO `la_shop_order_info` VALUES (13, 13, '2024051513131905172', 10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'http://127.0.0.1:8084/api/uploads/image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', 5999.00, 1, 0, 1715750026, 1715750026, 3);
+INSERT INTO `la_shop_order_info` VALUES (14, 14, '2024051513192014073', 8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'http://127.0.0.1:8084/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', 7999.00, 1, 0, 1715750370, 1715750370, NULL);
+INSERT INTO `la_shop_order_info` VALUES (15, 15, '2024051514275849957', 8, 'Apple iPad Pro 12.9英寸平板电脑 2022年款 256G WLAN版 M2芯片 Liquid视网膜XDR屏 MNXR3CH/A 深空灰色', 'http://127.0.0.1:8084/api/uploads/image/20240415/2ec06d29-3a5c-4c48-8723-6450bac923cc.jpg', 7999.00, 1, 0, 1715754487, 1715754487, NULL);
+INSERT INTO `la_shop_order_info` VALUES (16, 16, '2024051514320854528', 10, 'Apple iPhone 15 256G 黑色 移动联通电信手机 5G全网通手机', 'http://127.0.0.1:8084/api/uploads/image/20240415/5f56ae12-f8d7-4980-94b3-3c29b17a1989.jpg', 6999.00, 1, 0, 1715754745, 1715754745, 2);
 
 -- ----------------------------
 -- Table structure for la_system_auth_admin
@@ -1118,7 +1130,7 @@ CREATE TABLE `la_system_auth_admin`  (
 -- ----------------------------
 -- Records of la_system_auth_admin
 -- ----------------------------
-INSERT INTO `la_system_auth_admin` VALUES (1, '0', '1', '', 'admin', 'admin', '4919832b10f1d2133c0f24a7dbe8330e', '/api/static/backend_avatar.png', 'Huku0', 0, 1, 0, 0, '127.0.0.1', 1714656486, 1642321599, 1670376604, 0);
+INSERT INTO `la_system_auth_admin` VALUES (1, '0', '1', '', 'admin', 'admin', '4919832b10f1d2133c0f24a7dbe8330e', '/api/static/backend_avatar.png', 'Huku0', 0, 1, 0, 0, '127.0.0.1', 1715744856, 1642321599, 1670376604, 0);
 INSERT INTO `la_system_auth_admin` VALUES (2, '1', '', '', 'shop1', '商家1', '04dd8a2401bd20d684ff5bf53ae3d366', '/api/static/backend_avatar.png', 'aCEDq', 0, 1, 0, 1, '', 0, 1713360835, 1713360835, 1713361279);
 INSERT INTO `la_system_auth_admin` VALUES (3, '3', '', '', '商家1', 'shop1', '7de03992de241cd0c2e6ca796b3757ff', '/api/static/backend_avatar.png', 'LrEYm', 0, 1, 0, 0, '', 0, 1713361550, 1713361550, 0);
 
@@ -1310,7 +1322,7 @@ INSERT INTO `la_system_auth_menu` VALUES (831, 830, 'A', '商品管理详情', '
 INSERT INTO `la_system_auth_menu` VALUES (832, 830, 'A', '商品管理新增', '', 0, 'goods:add', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (833, 830, 'A', '商品管理编辑', '', 0, 'goods:edit', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (834, 830, 'A', '商品管理删除', '', 0, 'goods:del', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
-INSERT INTO `la_system_auth_menu` VALUES (835, 804, 'C', '留言管理', '', 0, 'message:list', 'message', 'message/index', '', '', 0, 0, 0, 1701062397, 1701062397);
+INSERT INTO `la_system_auth_menu` VALUES (835, 804, 'C', '留言管理', '', 0, 'message:list', 'message', 'message/index', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (836, 835, 'A', '留言管理详情', '', 0, 'message:detail', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (837, 835, 'A', '留言管理新增', '', 0, 'message:add', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
 INSERT INTO `la_system_auth_menu` VALUES (838, 835, 'A', '留言管理编辑', '', 0, 'message:edit', '', '', '', '', 0, 1, 0, 1701062397, 1701062397);
@@ -1560,7 +1572,7 @@ CREATE TABLE `la_system_log_login`  (
   `status` tinyint UNSIGNED NOT NULL DEFAULT 1 COMMENT '操作状态: 1=成功, 2=失败',
   `create_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '创建时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 34 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统登录日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 36 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统登录日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_system_log_login
@@ -1598,6 +1610,8 @@ INSERT INTO `la_system_log_login` VALUES (30, 1, 'admin', '127.0.0.1', 'Windows'
 INSERT INTO `la_system_log_login` VALUES (31, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1713524072);
 INSERT INTO `la_system_log_login` VALUES (32, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1714656459);
 INSERT INTO `la_system_log_login` VALUES (33, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1714656486);
+INSERT INTO `la_system_log_login` VALUES (34, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1715744833);
+INSERT INTO `la_system_log_login` VALUES (35, 1, 'admin', '127.0.0.1', 'Windows', 'Chrome', 1, 1715744856);
 
 -- ----------------------------
 -- Table structure for la_system_log_operate
@@ -1619,7 +1633,7 @@ CREATE TABLE `la_system_log_operate`  (
   `task_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '执行耗时',
   `create_time` int UNSIGNED NOT NULL DEFAULT 0 COMMENT '创建时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 391 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统操作日志表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 395 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统操作日志表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of la_system_log_operate
@@ -2014,6 +2028,10 @@ INSERT INTO `la_system_log_operate` VALUES (387, 1, 'POST', '商品活动新增'
 INSERT INTO `la_system_log_operate` VALUES (388, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":5499,\"endFlag\":\"0\",\"endTime\":\"2024-05-03 14:00:00\",\"goodsId\":10,\"id\":1,\"limitBuy\":2,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-05-03 12:00:00\"}]', '', 1, 1714710777, 1714710777, 4, 1714710777);
 INSERT INTO `la_system_log_operate` VALUES (389, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":5999,\"endFlag\":\"0\",\"endTime\":\"2024-05-03 16:00:00\",\"goodsId\":8,\"id\":3,\"limitBuy\":1,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-05-03 12:00:00\"}]', '', 1, 1714710790, 1714710790, 5, 1714710790);
 INSERT INTO `la_system_log_operate` VALUES (390, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":7499,\"endFlag\":\"0\",\"endTime\":\"2024-05-03 14:00:00\",\"goodsId\":8,\"id\":2,\"limitBuy\":1,\"name\":\"大甩卖\",\"sort\":0,\"startTime\":\"2024-05-03 12:00:00\"}]', '', 1, 1714710827, 1714710827, 5, 1714710827);
+INSERT INTO `la_system_log_operate` VALUES (391, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":5999,\"endFlag\":\"0\",\"endTime\":\"2024-05-16 16:00:00\",\"goodsId\":8,\"id\":3,\"limitBuy\":1,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-05-15 11:00:00\"}]', '', 1, 1715745499, 1715745499, 4, 1715745499);
+INSERT INTO `la_system_log_operate` VALUES (392, 1, 'POST', '商品活动编辑', '127.0.0.1', '/api/activity/edit', 'com.mdd.admin.controller.shop.ShopGoodsActivityController.edit()', '[{\"cprice\":5499,\"endFlag\":\"1\",\"endTime\":\"2024-05-15 11:00:00\",\"goodsId\":10,\"id\":1,\"limitBuy\":2,\"name\":\"促销限购活动\",\"sort\":1,\"startTime\":\"2024-05-15 09:00:00\"}]', '', 1, 1715745525, 1715745525, 4, 1715745525);
+INSERT INTO `la_system_log_operate` VALUES (393, 1, 'POST', '评价编辑', '127.0.0.1', '/api/appraise/edit', 'com.mdd.admin.controller.shop.ShopAppraiseController.edit()', '[{\"id\":2,\"replay\":\"的法国队撒旦发射点\"}]', '', 1, 1715754986, 1715754986, 9, 1715754986);
+INSERT INTO `la_system_log_operate` VALUES (394, 1, 'POST', '评价编辑', '127.0.0.1', '/api/appraise/edit', 'com.mdd.admin.controller.shop.ShopAppraiseController.edit()', '[{\"id\":2,\"replay\":\"的法国队撒旦发射点sdfsd \"}]', '', 1, 1715754991, 1715754991, 4, 1715754991);
 
 -- ----------------------------
 -- Table structure for la_user
@@ -2046,7 +2064,7 @@ CREATE TABLE `la_user`  (
 -- ----------------------------
 -- Records of la_user
 -- ----------------------------
-INSERT INTO `la_user` VALUES (1, 55801779, 'image/20240331/e028c8be-c9f1-4c68-95a2-703c59fe1c03.jpeg', '', 'Mi Manchi', 'u55801779', '', '', 1000000.00, '', 0, 1, 0, 0, 0, '192.168.0.106', 1714658837, 1711883569, 1711885124, 0);
+INSERT INTO `la_user` VALUES (1, 55801779, 'image/20240331/e028c8be-c9f1-4c68-95a2-703c59fe1c03.jpeg', '', 'Mi Manchi', 'u55801779', '', '', 1000000.00, '', 0, 1, 0, 0, 0, '192.168.0.105', 1715745371, 1711883569, 1711885124, 0);
 
 -- ----------------------------
 -- Table structure for la_user_auth

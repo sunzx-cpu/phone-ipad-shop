@@ -12,7 +12,7 @@
 				<view class="title">
 					<span class="clamp">{{item.goodsName}}</span>
 					<view class="countdown">
-						<uni-countdown :show-day="false" :day="item.secKillCountDown.days" :hour="item.secKillCountDown.hours"
+						<uni-countdown :show-day="true" :day="item.secKillCountDown.days" :hour="item.secKillCountDown.hours"
 							:minute="item.secKillCountDown.minutes" :second="item.secKillCountDown.seconds" color="#FFFFFF"
 							background-color="#333333" />
 					</view>

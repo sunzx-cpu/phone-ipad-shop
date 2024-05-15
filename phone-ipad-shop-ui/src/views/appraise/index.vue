@@ -19,7 +19,7 @@
                 <el-table-column label="商品id" prop="goodsId" min-width="100" />
                 <el-table-column label="商品分数" prop="goodsScore" min-width="100" />
                 <el-table-column label="评论内容" prop="comment" min-width="100" />
-                <!-- <el-table-column label="回复内容" prop="replay" min-width="100" /> -->
+                <el-table-column label="回复内容" prop="replay" min-width="100" />
                 <el-table-column label="评论图片" prop="pics" min-width="100">
                     <template #default="{ row }">
                         <image-contain v-if="row.pics" :width="40" :height="40" :src="dealPics(row.pics)[0]"
@@ -29,9 +29,9 @@
                 <el-table-column label="创建时间" prop="createTime" min-width="100" />
                 <el-table-column label="操作" width="120" fixed="right">
                     <template #default="{ row }">
-                        <!-- <el-button v-perms="['appraise:edit']" type="primary" link @click="handleEdit(row)">
+                        <el-button v-perms="['appraise:edit']" type="primary" link @click="handleEdit(row)">
                             编辑
-                        </el-button> -->
+                        </el-button>
                         <el-button v-perms="['appraise:del']" type="danger" link @click="handleDelete(row.id)">
                             删除
                         </el-button>

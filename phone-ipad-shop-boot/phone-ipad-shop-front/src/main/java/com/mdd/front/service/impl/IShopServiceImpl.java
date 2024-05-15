@@ -241,6 +241,11 @@ public class IShopServiceImpl implements IShopService {
                     .eq(ShopCart::getGoodsId, item.getGoodsId())
                     .eq(item.getAttrId() != null, ShopCart::getAttrId, item.getAttrId()));
         });
+        // 使用了优惠券更改优惠券状态
+        shopCouponUserMapper.update(new ShopCouponUser(), Wrappers.<ShopCouponUser>lambdaUpdate()
+                .set(ShopCouponUser::getStatus, "1")
+                .eq(ShopCouponUser::getUserId, LikeFrontThreadLocal.getUserId())
+                .eq(ShopCouponUser::getCouponId, shopOrder.getCouponId()));
         return shopOrder;
     }
 
@@ -290,18 +295,12 @@ public class IShopServiceImpl implements IShopService {
 
     @Override
     public void payOrder(ShopOrder shopOrder) {
-        Integer couponId = shopOrder.getCouponId();
         Integer payType = shopOrder.getPayType();
         shopOrder = shopOrderMapper.selectById(shopOrder.getId());
         shopOrder.setPayType(payType);
         shopOrder.setStatus(1);
         shopOrder.setPayTime(System.currentTimeMillis() / 1000);
         shopOrderMapper.updateById(shopOrder);
-        // 使用了优惠券更改优惠券状态
-        shopCouponUserMapper.update(new ShopCouponUser(), Wrappers.<ShopCouponUser>lambdaUpdate()
-                .set(ShopCouponUser::getStatus, "1")
-                .eq(ShopCouponUser::getUserId, LikeFrontThreadLocal.getUserId())
-                .eq(ShopCouponUser::getCouponId, couponId));
     }
 
     @Override

@@ -65,7 +65,7 @@
 							</view>
 						</view>
 						<view class="li-img-ls" v-if="item.pics">
-							<view class="li-imgs" v-for="(imgItem,imgIndex) in item.pics" :key="imgIndex">
+							<view class="li-imgs" v-if="item.pics" v-for="(imgItem,imgIndex) in item.pics" :key="imgIndex">
 								<u-image class="li-imgs-img" :border-radius="5" :src="imgItem" width="80px"
 									height="80px" :lazy-load="true"></u-image>
 							</view>

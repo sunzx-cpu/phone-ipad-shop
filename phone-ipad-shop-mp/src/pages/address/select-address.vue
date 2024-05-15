@@ -28,6 +28,11 @@
 	import { reactive, ref } from 'vue'
 	import { onLoad } from '@dcloudio/uni-app'
 	import { getUserAddressList, deleteUserAddress } from '@/api/shop'
+	import {
+		useUserStore
+	} from '@/stores/user'
+	
+	const userStore = useUserStore()
 
 	const customStyle = reactive<any>({
 		backgroundColor: '#eb766e',
@@ -63,12 +68,12 @@
 	}
 
 	const selectAddress = async (userAddress : any) => {
-		orderInfo.value.deliveryAddress = userAddress.province + userAddress.city + userAddress.district + userAddress.detail
-		orderInfo.value.deliveryName = userAddress.realName
-		orderInfo.value.deliveryPhone = userAddress.phone
-		uni.navigateTo({
-			url: '/pages/order/previewOrder?orderInfo=' + JSON.stringify(orderInfo.value)
-		});
+		userStore.deliveryAddress = userAddress.province + userAddress.city + userAddress.district + userAddress.detail
+		userStore.deliveryName = userAddress.realName
+		userStore.deliveryPhone = userAddress.phone
+		uni.navigateBack({
+			delta: 1
+		})
 	}
 
 	const deleteAddress = async (index, index1) => {

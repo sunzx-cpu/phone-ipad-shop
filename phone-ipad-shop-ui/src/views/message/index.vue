@@ -1,30 +1,30 @@
 <template>
     <div class="index-lists">
-        <el-card class="!border-none" shadow="never">
+        <!-- <el-card class="!border-none" shadow="never">
             <el-form ref="formRef" class="mb-[-16px]" :model="queryParams" :inline="true">
                 <el-form-item>
                     <el-button type="primary" @click="resetPage">查询</el-button>
                     <el-button @click="resetParams">重置</el-button>
                 </el-form-item>
             </el-form>
-        </el-card>
+        </el-card> -->
         <el-card class="!border-none mt-4" shadow="never">
             <!-- <div>
                 <el-button v-perms="['message:add']" type="primary" @click="handleAdd()">
                     <template #icon>
                         <icon name="el-icon-Plus" />
                     </template>
-                    新增
-                </el-button>
-            </div> -->
+新增
+</el-button>
+</div> -->
             <el-table class="mt-4" size="large" v-loading="pager.loading" :data="pager.lists">
                 <el-table-column label="内容" prop="content" min-width="100" />
                 <el-table-column label="创建时间" prop="createTime" min-width="100" />
                 <el-table-column label="操作" width="120" fixed="right">
                     <template #default="{ row }">
-                        <el-button v-perms="['message:edit']" type="primary" link @click="handleEdit(row)">
+                        <!-- <el-button v-perms="['message:edit']" type="primary" link @click="handleEdit(row)">
                             编辑
-                        </el-button>
+                        </el-button> -->
                         <el-button v-perms="['message:del']" type="danger" link @click="handleDelete(row.id)">
                             删除
                         </el-button>

@@ -58,8 +58,8 @@
 					</view>
 					<view class="item">
 						<text class="label">收货地址</text>
-						<text v-if="!orderInfo.deliveryName" class="value" @click="addAddress">添加收货地址</text>
-						<text v-else class="value" @click="addAddress">{{ orderInfo.deliveryAddress }}</text>
+						<text v-if="!deliveryAddress" class="value" @click="addAddress">添加收货地址</text>
+						<text v-else class="value" @click="addAddress">{{ deliveryAddress }}</text>
 						<u-icon name="arrow-right" size="28"></u-icon>
 					</view>
 					<u-field v-model="orderInfo.remark" label="备注" placeholder="请填写备注" type="text" label-width="80"
@@ -88,6 +88,7 @@
 
 	const userStore = useUserStore()
 	const orderInfo = ref<any>({})
+	const orderPrice = ref<any>(0)
 	const formData = reactive<any>({
 		address: ''
 	})
@@ -100,12 +101,17 @@
 		return userStore.couponPrice || 0;
 	})
 
+	const deliveryAddress = computed(() => {
+		return userStore.deliveryAddress
+	})
+
 	const totalPrice = computed(() => {
+		orderPrice.value = 0
 		if (userStore.couponPrice) {
-			orderInfo.value.totalPrice = parseFloat(orderInfo.value.totalPrice - parseInt(userStore.couponPrice)).toFixed(2)
-			return orderInfo.value.totalPrice < 0 ? 0 : orderInfo.value.totalPrice
+			orderPrice.value = parseFloat(orderInfo.value.totalPrice - parseInt(userStore.couponPrice)).toFixed(2)
+			return orderPrice.value < 0 ? 0 : orderPrice.value
 		}
-		return parseFloat(orderInfo.value.totalPrice).toFixed(2);
+		return orderPrice.value === 0 ? orderInfo.value.totalPrice : parseFloat(orderPrice.value).toFixed(2);
 	})
 
 	onLoad((options : any) => {
@@ -122,17 +128,22 @@
 	}
 
 	const submitOrder = async () => {
-		if (!orderInfo.value.deliveryAddress) {
+		if (!userStore.deliveryAddress) {
 			uni.$u.toast('请选择收货地址')
 			return
 		}
-		const order = await createOrder(orderInfo.value)
-		order.couponId = userStore.couponId
+		let param = {...orderInfo.value}
+		param.totalPrice = orderPrice.value
+		param.deliveryAddress = userStore.deliveryAddress
+		param.deliveryName = userStore.deliveryName
+		param.deliveryPhone = userStore.deliveryPhone
+		param.couponId = userStore.couponId
+		const order = await createOrder(param)
 		uni.redirectTo({
-			url: '/pages/cashier_desk/cashier_desk?orderInfo=' + JSON.stringify(order),
+			url: '/pages/cashier_desk/cashier_desk?orderInfo=' + JSON.stringify(order)
 		})
 	}
-	
+
 	function toSelectCoupon() {
 		uni.navigateTo({
 			url: '/pages/coupon/select_coupon?price=' + orderInfo.value.totalPrice

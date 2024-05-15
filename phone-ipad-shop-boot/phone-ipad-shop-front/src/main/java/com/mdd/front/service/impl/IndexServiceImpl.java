@@ -60,7 +60,7 @@ public class IndexServiceImpl implements IIndexService {
                 .eq("is_show", 1)
                 .eq("is_delete", 0)
                 .orderByDesc("id")
-                .last("limit 20"));
+                .last("limit 5"));
 
         for (Article article : articles) {
             Map<String, Object> map = new LinkedHashMap<>();

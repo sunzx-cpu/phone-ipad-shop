@@ -60,9 +60,9 @@ public class ShopOrderServiceImpl implements IShopOrderService {
         mpjQueryWrapper.orderByDesc("id");
 
         shopOrderMapper.setSearch(mpjQueryWrapper, searchValidate, new String[]{
-            "like:orderNo@order_no:str",
-            "=:status:int",
-            "=:payType@pay_type:int",
+            "like:orderNo@t.order_no:str",
+            "=:t.status:int",
+            "=:payType@t.pay_type:int",
         });
 
         IPage<ShopOrderListedVo> iPage = shopOrderMapper.selectJoinPage(

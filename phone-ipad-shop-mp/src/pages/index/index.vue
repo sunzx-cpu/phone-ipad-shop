@@ -21,7 +21,7 @@
 						<text class="tit">{{secKillGoods.groupName}}</text>
 					</view>
 					<view class="tit2">
-						<uni-countdown class="countdown" :show-day="false" :day="secKillGoods.secKillCountDown.days"
+						<uni-countdown class="countdown" :show-day="true" :day="secKillGoods.secKillCountDown.days"
 							:hour="secKillGoods.secKillCountDown.hours" :minute="secKillGoods.secKillCountDown.minutes"
 							:second="secKillGoods.secKillCountDown.seconds" color="#FFFFFF" background-color="#333333" />
 					</view>
